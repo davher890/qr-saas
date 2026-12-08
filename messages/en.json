@@ -12,7 +12,8 @@
         "delete": "Delete",
         "edit": "Edit",
         "backToHome": "Back to Home",
-        "username": "Username"
+        "username": "Username",
+        "dismiss": "Dismiss"
     },
     "signup": {
         "title": "Create an Account",
@@ -34,7 +35,19 @@
         "fileSuccess": "✅ Created {count} new QR codes from file",
         "logout": "Log Out",
         "myAccount": "My Account",
-        "admin": "Admin"
+        "admin": "Admin",
+        "searchLabel": "Search QR codes",
+        "searchResults": "{count} of {total} QR codes",
+        "totalCount": "{total} QR codes",
+        "noResults": "No QR codes match “{query}”.",
+        "clearSearch": "Clear search",
+        "emptyTitle": "No QR codes yet",
+        "emptyDescription": "Create your first QR code, or upload a .txt or .csv file with one URL per line.",
+        "uploadHint": "One URL per line (.txt or .csv)",
+        "uploading": "Uploading...",
+        "fileSkipped": "{count} line(s) skipped because they are not valid URLs.",
+        "fileNoValidUrls": "The file has no valid URLs.",
+        "loadError": "Couldn't load your QR codes."
     },
     "admin": {
         "title": "All Users",
@@ -83,12 +96,23 @@
         "errorInserting": "Error inserting new QR",
         "successInserted": "QR inserted successfully",
         "errorDeleting": "Error deleting QR",
-        "successDeleted": "QR deleted successfully"
+        "successDeleted": "QR deleted successfully",
+        "destinationUrlLabel": "Destination URL",
+        "invalidUrl": "Enter a valid URL starting with http:// or https://",
+        "shortLink": "Short link",
+        "customize": "Appearance",
+        "download": "Download PNG",
+        "createQR": "Create QR Code",
+        "creating": "Creating...",
+        "lowContrast": "Low contrast between colors may make this code hard to scan."
     },
     "qrCard": {
         "shortcode": "Shortcode",
         "created": "Created",
-        "download": "Download"
+        "download": "Download",
+        "copyLink": "Copy link",
+        "copied": "Copied!",
+        "viewDetails": "View details for {url}"
     },
     "qrDetailPage": {
         "title": "QR Code Details",
@@ -96,7 +120,10 @@
         "noScans": "No scans yet.",
         "recentScans": "Recent Scans",
         "backToDashboard": "Back to Dashboard",
-        "qrNotFound": "QR code not found"
+        "qrNotFound": "QR code not found",
+        "totalScans": "Total scans",
+        "lastScan": "Last scan",
+        "scansLabel": "Scans"
     },
     "landing": {
         "title": "QR Code Hub – Free QR Code Generator with Analytics",

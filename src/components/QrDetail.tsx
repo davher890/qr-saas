@@ -1,10 +1,12 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { QRCodeCanvas } from "qrcode.react"
 import { supabase } from "@/lib/supabaseClient"
 import { useRouter } from "@/i18n/routing"
-import { useTranslations } from 'next-intl'
+import { useFormatter, useTranslations } from 'next-intl'
+import { contrastRatio, downloadCanvas, getShortUrl, isValidUrl } from "@/lib/qr"
+import StatusMessage, { Status } from "./StatusMessage"
 
 interface QrDetailProps {
   id: string
@@ -14,57 +16,62 @@ interface QrDetailProps {
   fg_color: string
   bg_color: string
   size: number
+  className?: string
 }
 
-export default function QrDetail({ id, original_url, short_code, fg_color, bg_color, size, created_at }: QrDetailProps) {
+export default function QrDetail({ id, original_url, short_code, fg_color, bg_color, size, created_at, className = "md:w-1/3" }: QrDetailProps) {
   const router = useRouter()
   const t = useTranslations()
+  const format = useFormatter()
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const isNew = !id
 
   const [url, setUrl] = useState(original_url)
+  const [touched, setTouched] = useState(false)
   const [saving, setSaving] = useState(false)
   const [deleting, setDeleting] = useState(false)
+  const [status, setStatus] = useState<Status>(null)
+  const [copied, setCopied] = useState(false)
 
-  // new state for customization
   const [fgColorState, setFgColor] = useState(fg_color)
   const [bgColorState, setBgColor] = useState(bg_color)
   const [sizeState, setSize] = useState(size)
 
-  const handleSave = async () => {
-    setSaving(true)
-    if (id) {
-      const { error } = await supabase
-        .from("qr_codes")
-        .update({
-          original_url: url,
-          fg_color: fgColorState,
-          bg_color: bgColorState,
-          size: sizeState
-        })
-        .eq("id", id)
-      setSaving(false)
+  const shortUrl = getShortUrl(short_code)
+  const urlValid = isValidUrl(url)
+  const showUrlError = touched && !urlValid
+  const lowContrast = contrastRatio(fgColorState, bgColorState) < 3
 
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setTouched(true)
+    if (!urlValid) return
+
+    setSaving(true)
+    setStatus(null)
+    const fields = {
+      original_url: url.trim(),
+      fg_color: fgColorState,
+      bg_color: bgColorState,
+      size: sizeState,
+    }
+
+    if (!isNew) {
+      const { error } = await supabase.from("qr_codes").update(fields).eq("id", id)
+      setSaving(false)
       if (error) {
-        alert("❌ " + t('qrDetail.errorUpdating') + ": " + error.message)
+        setStatus({ type: "error", message: `${t('qrDetail.errorUpdating')}: ${error.message}` })
       } else {
-        alert("✅ " + t('qrDetail.successUpdated'))
+        setStatus({ type: "success", message: t('qrDetail.successUpdated') })
         router.refresh()
       }
     } else {
       const { data: { user } } = await supabase.auth.getUser()
-      const { error } = await supabase.from("qr_codes").insert({
-        original_url: url,
-        short_code: short_code,
-        user_id: user?.id,
-        fg_color: fgColorState,
-        bg_color: bgColorState,
-        size: sizeState
-      })
-      setSaving(false)
-
+      const { error } = await supabase.from("qr_codes").insert({ ...fields, short_code, user_id: user?.id })
       if (error) {
-        alert("❌ " + t('qrDetail.errorInserting') + ": " + error.message)
+        setSaving(false)
+        setStatus({ type: "error", message: `${t('qrDetail.errorInserting')}: ${error.message}` })
       } else {
-        alert("✅ " + t('qrDetail.successInserted'))
         router.push("/dashboard")
       }
     }
@@ -74,104 +81,171 @@ export default function QrDetail({ id, original_url, short_code, fg_color, bg_co
     if (!confirm(t('qrDetail.deleteConfirm'))) return
 
     setDeleting(true)
-    const { error } = await supabase
-      .from("qr_codes")
-      .delete()
-      .eq("id", id)
-
-    setDeleting(false)
+    setStatus(null)
+    const { error } = await supabase.from("qr_codes").delete().eq("id", id)
 
     if (error) {
-      alert("❌ " + t('qrDetail.errorDeleting') + ": " + error.message)
+      setDeleting(false)
+      setStatus({ type: "error", message: `${t('qrDetail.errorDeleting')}: ${error.message}` })
     } else {
-      alert("✅ " + t('qrDetail.successDeleted'))
-      router.push("/dashboard") // Go back to dashboard
+      router.push("/dashboard")
     }
   }
 
-  console.log(process.env.NEXT_PUBLIC_APP_HOSTNAME + "/qr/" + short_code)
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shortUrl)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1500)
+    } catch {
+      // Clipboard unavailable; the link is still visible to copy by hand
+    }
+  }
+
+  const inputClass = "w-full rounded-lg border bg-white px-3 py-2 text-gray-900 focus:outline-none focus:ring-2"
 
   return (
-    <div className="bg-white p-6 rounded-xl shadow w-full md:w-1/3 text-center">
-      <QRCodeCanvas
-        value={process.env.NEXT_PUBLIC_APP_HOSTNAME + "/qr/" + short_code}
-        size={sizeState}
-        fgColor={fgColorState}
-        bgColor={bgColorState}
-      />
-      <p className="mt-4 font-semibold break-all text-gray-800">{url}</p>
-      <p className="text-sm text-gray-500">{t('qrDetail.shortcode')}: {short_code}</p>
-      <p className="text-sm text-gray-500">{t('qrDetail.createdAt')}: {new Date(created_at || "").toLocaleString()}</p>
-
-      {/* Customization controls */}
-      <div className="mt-6 flex flex-col gap-3 text-left">
-        <div className="flex items-center justify-between">
-          <label htmlFor="fgColor" className="text-sm font-medium text-gray-800">{t('qrDetail.foreground')}</label>
-          <input
-            id="fgColor"
-            type="color"
-            value={fgColorState}
-            onChange={(e) => setFgColor(e.target.value)}
-            className="w-12 h-8 border rounded cursor-pointer text-gray-800"
+    <form
+      onSubmit={handleSave}
+      noValidate
+      className={`flex w-full flex-col gap-5 rounded-xl border border-gray-200 bg-white p-6 shadow-sm ${className}`}
+    >
+      {/* Preview: the canvas renders at the chosen size but is scaled down to fit the card */}
+      <div className="flex flex-col items-center gap-3">
+        <div className="flex w-full justify-center rounded-lg bg-gray-50 p-4">
+          <QRCodeCanvas
+            ref={canvasRef}
+            value={shortUrl}
+            size={sizeState}
+            fgColor={fgColorState}
+            bgColor={bgColorState}
+            marginSize={2}
+            style={{ maxWidth: "100%", height: "auto" }}
           />
         </div>
+        <button
+          type="button"
+          onClick={() => downloadCanvas(canvasRef.current, `qr-${short_code}.png`)}
+          className="text-sm font-medium text-blue-600 hover:underline"
+        >
+          {t('qrDetail.download')} · {sizeState}×{sizeState}
+        </button>
+      </div>
 
-        <div className="flex items-center justify-between">
-          <label htmlFor="bgColor" className="text-sm font-medium text-gray-800">{t('qrDetail.background')}</label>
-          <input
-            id="bgColor"
-            type="color"
-            value={bgColorState}
-            onChange={(e) => setBgColor(e.target.value)}
-            className="w-12 h-8 border rounded cursor-pointer text-gray-800"
-          />
+      {/* Short link + meta */}
+      <div className="text-sm">
+        <p className="mb-1 font-medium text-gray-700">{t('qrDetail.shortLink')}</p>
+        <div className="flex items-center gap-2">
+          <code className="min-w-0 flex-1 truncate rounded bg-gray-100 px-2 py-1 text-gray-700" title={shortUrl}>
+            {shortUrl}
+          </code>
+          <button
+            type="button"
+            onClick={copyLink}
+            className="shrink-0 rounded-md border border-gray-300 px-2 py-1 text-gray-700 hover:bg-gray-50"
+          >
+            {copied ? t('qrCard.copied') : t('qrCard.copyLink')}
+          </button>
         </div>
+        {!isNew && created_at && (
+          <p className="mt-2 text-gray-500">
+            {t('qrDetail.createdAt')}: {format.dateTime(new Date(created_at), { dateStyle: "medium", timeStyle: "short" })}
+          </p>
+        )}
+      </div>
 
-        <div className="flex items-center justify-between">
-          <label htmlFor="size" className="text-sm font-medium text-gray-800">{t('qrDetail.sizeLabel')}</label>
+      {/* Destination URL */}
+      <div>
+        <label htmlFor="qr-url" className="mb-1 block text-sm font-medium text-gray-700">
+          {isNew ? t('qrDetail.destinationUrlLabel') : t('qrDetail.editUrlLabel')}
+        </label>
+        <input
+          id="qr-url"
+          type="url"
+          inputMode="url"
+          required
+          autoFocus={isNew}
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          onBlur={() => setTouched(true)}
+          aria-invalid={showUrlError}
+          aria-describedby={showUrlError ? "qr-url-error" : undefined}
+          className={`${inputClass} ${showUrlError ? "border-red-400 focus:ring-red-500/30" : "border-gray-300 focus:border-blue-500 focus:ring-blue-500/30"}`}
+          placeholder={t('qrDetail.urlPlaceholder')}
+        />
+        {showUrlError && (
+          <p id="qr-url-error" className="mt-1 text-xs text-red-600">{t('qrDetail.invalidUrl')}</p>
+        )}
+      </div>
+
+      {/* Appearance */}
+      <fieldset className="flex flex-col gap-3">
+        <legend className="mb-2 text-sm font-medium text-gray-700">{t('qrDetail.customize')}</legend>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="flex items-center justify-between gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700">
+            {t('qrDetail.foreground')}
+            <input
+              type="color"
+              value={fgColorState}
+              onChange={(e) => setFgColor(e.target.value)}
+              className="h-7 w-9 cursor-pointer rounded border-0 bg-transparent p-0"
+            />
+          </label>
+          <label className="flex items-center justify-between gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700">
+            {t('qrDetail.background')}
+            <input
+              type="color"
+              value={bgColorState}
+              onChange={(e) => setBgColor(e.target.value)}
+              className="h-7 w-9 cursor-pointer rounded border-0 bg-transparent p-0"
+            />
+          </label>
+        </div>
+        {lowContrast && (
+          <p className="text-xs text-amber-700">⚠ {t('qrDetail.lowContrast')}</p>
+        )}
+        <div>
+          <label htmlFor="qr-size" className="mb-1 flex justify-between text-sm text-gray-700">
+            <span>{t('qrDetail.sizeLabel')}</span>
+            <span className="font-mono text-gray-500">{sizeState}</span>
+          </label>
           <input
-            id="size"
-            type="number"
+            id="qr-size"
+            type="range"
             min={64}
             max={1024}
             step={8}
             value={sizeState}
             onChange={(e) => setSize(Number(e.target.value))}
-            className="border rounded px-2 py-1 w-24 text-gray-800"
+            className="w-full accent-blue-600"
           />
         </div>
-      </div>
+      </fieldset>
 
-      {/* Edit URL form */}
-      <div className="mt-6">
-        <label className="block text-sm font-medium mb-1 text-gray-800">{t('qrDetail.editUrlLabel')}</label>
-        <input
-          type="url"
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          className="w-full border rounded p-2 mb-4 text-gray-800"
-          placeholder={t('qrDetail.urlPlaceholder')}
-        />
+      <StatusMessage status={status} onDismiss={() => setStatus(null)} />
 
-        {/* Button group */}
-        <div className="flex gap-4 justify-center">
+      <div className="flex flex-wrap gap-3">
+        <button
+          type="submit"
+          disabled={saving || deleting}
+          className="flex-1 rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+        >
+          {isNew
+            ? (saving ? t('qrDetail.creating') : t('qrDetail.createQR'))
+            : (saving ? t('qrDetail.saving') : t('qrDetail.saveChanges'))}
+        </button>
+
+        {!isNew && (
           <button
-            onClick={handleSave}
-            disabled={saving}
-            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:opacity-50"
-          >
-            {saving ? t('qrDetail.saving') : t('qrDetail.saveChanges')}
-          </button>
-
-          <button
+            type="button"
             onClick={handleDelete}
-            disabled={deleting}
-            className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 disabled:opacity-50"
+            disabled={saving || deleting}
+            className="rounded-lg border border-red-200 px-4 py-2 font-medium text-red-600 hover:bg-red-50 disabled:opacity-50"
           >
             {deleting ? t('qrDetail.deleting') : t('qrDetail.deleteQR')}
           </button>
-        </div>
+        )}
       </div>
-    </div>
+    </form>
   )
 }
