@@ -12,7 +12,8 @@
         "delete": "Supprimer",
         "edit": "Modifier",
         "backToHome": "Retour à l'accueil",
-        "username": "Nom d'utilisateur"
+        "username": "Nom d'utilisateur",
+        "dismiss": "Fermer"
     },
     "signup": {
         "title": "Créer un compte",
@@ -33,7 +34,19 @@
         "fileSuccess": "✅ {count} nouveaux codes QR créés à partir du fichier",
         "logout": "Se déconnecter",
         "myAccount": "Mon compte",
-        "admin": "Admin"
+        "admin": "Admin",
+        "searchLabel": "Rechercher des codes QR",
+        "searchResults": "{count} sur {total} codes QR",
+        "totalCount": "{total} codes QR",
+        "noResults": "Aucun code QR ne correspond à « {query} ».",
+        "clearSearch": "Effacer la recherche",
+        "emptyTitle": "Pas encore de codes QR",
+        "emptyDescription": "Créez votre premier code QR ou importez un fichier .txt ou .csv avec une URL par ligne.",
+        "uploadHint": "Une URL par ligne (.txt ou .csv)",
+        "uploading": "Importation...",
+        "fileSkipped": "{count} ligne(s) ignorée(s) car ce ne sont pas des URL valides.",
+        "fileNoValidUrls": "Le fichier ne contient aucune URL valide.",
+        "loadError": "Impossible de charger vos codes QR."
     },
     "admin": {
         "title": "Tous les utilisateurs",
@@ -82,12 +95,23 @@
         "errorInserting": "Erreur lors de l'insertion du nouveau QR",
         "successInserted": "QR inséré avec succès",
         "errorDeleting": "Erreur lors de la suppression du QR",
-        "successDeleted": "QR supprimé avec succès"
+        "successDeleted": "QR supprimé avec succès",
+        "destinationUrlLabel": "URL de destination",
+        "invalidUrl": "Saisissez une URL valide commençant par http:// ou https://",
+        "shortLink": "Lien court",
+        "customize": "Apparence",
+        "download": "Télécharger PNG",
+        "createQR": "Créer le code QR",
+        "creating": "Création...",
+        "lowContrast": "Un faible contraste entre les couleurs peut rendre ce code difficile à scanner."
     },
     "qrCard": {
         "shortcode": "Code court",
         "created": "Créé",
-        "download": "Télécharger"
+        "download": "Télécharger",
+        "copyLink": "Copier le lien",
+        "copied": "Copié !",
+        "viewDetails": "Voir les détails de {url}"
     },
     "qrDetailPage": {
         "title": "Détails du code QR",
@@ -95,7 +119,10 @@
         "noScans": "Aucun scan pour le moment.",
         "recentScans": "Scans récents",
         "backToDashboard": "Retour au tableau de bord",
-        "qrNotFound": "Code QR introuvable"
+        "qrNotFound": "Code QR introuvable",
+        "totalScans": "Scans au total",
+        "lastScan": "Dernier scan",
+        "scansLabel": "Scans"
     },
     "landing": {
         "title": "QRGen – Générateur de Codes QR Gratuit avec Analytiques",

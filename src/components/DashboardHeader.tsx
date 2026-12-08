@@ -1,14 +1,14 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useRouter } from "@/i18n/routing"
-import { Link } from "@/i18n/routing"
+import { Link, usePathname, useRouter } from "@/i18n/routing"
 import { useTranslations } from 'next-intl'
 import { supabase } from "@/lib/supabaseClient"
 import LanguageSwitcher from "./LanguageSwitcher"
 
 export default function DashboardHeader() {
     const router = useRouter()
+    const pathname = usePathname()
     const t = useTranslations()
     const [isAdmin, setIsAdmin] = useState(false)
 
@@ -39,34 +39,35 @@ export default function DashboardHeader() {
         router.push("/")
     }
 
+    const navButton = (active: boolean) =>
+        `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+            active ? "bg-gray-100 text-gray-900" : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+        }`
+
     return (
-        <div className="flex justify-between items-center mb-6">
-            <Link href="/dashboard" className="text-3xl font-bold hover:text-blue-600 transition-colors">
-                {t('dashboard.title')}
-            </Link>
-            <div className="flex gap-4 items-center">
-                <LanguageSwitcher />
-                {isAdmin && (
+        <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/90 backdrop-blur">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                <Link href="/dashboard" className="text-xl font-bold text-gray-900 hover:text-blue-600 transition-colors">
+                    {t('dashboard.title')}
+                </Link>
+                <nav className="flex flex-wrap items-center gap-1 sm:gap-2">
+                    <LanguageSwitcher />
+                    {isAdmin && (
+                        <Link href="/dashboard/admin" className={navButton(pathname.startsWith("/dashboard/admin"))}>
+                            {t('dashboard.admin')}
+                        </Link>
+                    )}
+                    <Link href="/dashboard/account" className={navButton(pathname === "/dashboard/account")}>
+                        {t('dashboard.myAccount')}
+                    </Link>
                     <button
-                        className="bg-slate-600 text-white px-4 py-2 rounded hover:bg-slate-700"
-                        onClick={() => router.push("/dashboard/admin")}
+                        className="px-3 py-2 rounded-md text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
+                        onClick={handleLogout}
                     >
-                        {t('dashboard.admin')}
+                        {t('dashboard.logout')}
                     </button>
-                )}
-                <button
-                    className="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700"
-                    onClick={() => router.push("/dashboard/account")}
-                >
-                    {t('dashboard.myAccount')}
-                </button>
-                <button
-                    className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
-                    onClick={handleLogout}
-                >
-                    {t('dashboard.logout')}
-                </button>
+                </nav>
             </div>
-        </div>
+        </header>
     )
 }

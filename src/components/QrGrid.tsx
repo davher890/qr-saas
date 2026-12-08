@@ -4,27 +4,28 @@ import { useTranslations } from 'next-intl'
 
 export default function QrGrid({ qrCodes, getDetailHref }: { qrCodes: QRCodeData[], getDetailHref?: (id: string) => string }) {
     const t = useTranslations()
+    if (qrCodes.length === 0) {
+        return (
+            <p className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-gray-500">
+                {t('dashboard.noQRCodes')}
+            </p>
+        )
+    }
     return (
-        <div>
-            {qrCodes.length === 0 ? (
-                <p>{t('dashboard.noQRCodes')}</p>
-            ) : (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {qrCodes.map((qr) => (
-                        <QrCard
-                            key={qr.id}
-                            id={qr.id}
-                            original_url={qr.original_url}
-                            short_code={qr.short_code}
-                            created_at={qr.created_at}
-                            fgColor={qr.fg_color || "#000000"}
-                            bgColor={qr.bg_color || "#ffffff"}
-                            size={qr.size || 128}
-                            detailHref={getDetailHref?.(qr.id)}
-                        />
-                    ))}
-                </div>
-            )}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {qrCodes.map((qr) => (
+                <QrCard
+                    key={qr.id}
+                    id={qr.id}
+                    original_url={qr.original_url}
+                    short_code={qr.short_code}
+                    created_at={qr.created_at}
+                    fgColor={qr.fg_color || "#000000"}
+                    bgColor={qr.bg_color || "#ffffff"}
+                    size={qr.size || 128}
+                    detailHref={getDetailHref?.(qr.id)}
+                />
+            ))}
         </div>
     )
 }

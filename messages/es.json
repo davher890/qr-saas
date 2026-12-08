@@ -12,7 +12,8 @@
         "delete": "Eliminar",
         "edit": "Editar",
         "backToHome": "Volver al inicio",
-        "username": "Nombre de usuario"
+        "username": "Nombre de usuario",
+        "dismiss": "Cerrar"
     },
     "signup": {
         "title": "Crear una cuenta",
@@ -34,7 +35,19 @@
         "fileSuccess": "✅ Se crearon {count} códigos QR nuevos desde el archivo",
         "logout": "Cerrar sesión",
         "myAccount": "Mi cuenta",
-        "admin": "Admin"
+        "admin": "Admin",
+        "searchLabel": "Buscar códigos QR",
+        "searchResults": "{count} de {total} códigos QR",
+        "totalCount": "{total} códigos QR",
+        "noResults": "Ningún código QR coincide con “{query}”.",
+        "clearSearch": "Borrar búsqueda",
+        "emptyTitle": "Aún no hay códigos QR",
+        "emptyDescription": "Crea tu primer código QR o sube un archivo .txt o .csv con una URL por línea.",
+        "uploadHint": "Una URL por línea (.txt o .csv)",
+        "uploading": "Subiendo...",
+        "fileSkipped": "{count} línea(s) omitida(s) por no ser URLs válidas.",
+        "fileNoValidUrls": "El archivo no contiene URLs válidas.",
+        "loadError": "No se pudieron cargar tus códigos QR."
     },
     "admin": {
         "title": "Todos los usuarios",
@@ -83,12 +96,23 @@
         "errorInserting": "Error al insertar nuevo QR",
         "successInserted": "QR insertado correctamente",
         "errorDeleting": "Error al eliminar QR",
-        "successDeleted": "QR eliminado correctamente"
+        "successDeleted": "QR eliminado correctamente",
+        "destinationUrlLabel": "URL de destino",
+        "invalidUrl": "Introduce una URL válida que empiece por http:// o https://",
+        "shortLink": "Enlace corto",
+        "customize": "Apariencia",
+        "download": "Descargar PNG",
+        "createQR": "Crear código QR",
+        "creating": "Creando...",
+        "lowContrast": "Un contraste bajo entre los colores puede dificultar el escaneo."
     },
     "qrCard": {
         "shortcode": "Código",
         "created": "Creado",
-        "download": "Descargar"
+        "download": "Descargar",
+        "copyLink": "Copiar enlace",
+        "copied": "¡Copiado!",
+        "viewDetails": "Ver detalles de {url}"
     },
     "qrDetailPage": {
         "title": "Detalles del código QR",
@@ -96,7 +120,10 @@
         "noScans": "Aún no hay escaneos.",
         "recentScans": "Escaneos recientes",
         "backToDashboard": "Volver al panel",
-        "qrNotFound": "Código QR no encontrado"
+        "qrNotFound": "Código QR no encontrado",
+        "totalScans": "Escaneos totales",
+        "lastScan": "Último escaneo",
+        "scansLabel": "Escaneos"
     },
     "landing": {
         "title": "QR Code Hub – Generador de Códigos QR Gratis con Analíticas",

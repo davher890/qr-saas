@@ -12,7 +12,8 @@
         "delete": "Löschen",
         "edit": "Bearbeiten",
         "backToHome": "Zurück zur Startseite",
-        "username": "Benutzername"
+        "username": "Benutzername",
+        "dismiss": "Schließen"
     },
     "signup": {
         "title": "Konto erstellen",
@@ -33,7 +34,19 @@
         "fileSuccess": "✅ {count} neue QR-Codes aus der Datei erstellt",
         "logout": "Abmelden",
         "myAccount": "Mein Konto",
-        "admin": "Admin"
+        "admin": "Admin",
+        "searchLabel": "QR-Codes durchsuchen",
+        "searchResults": "{count} von {total} QR-Codes",
+        "totalCount": "{total} QR-Codes",
+        "noResults": "Keine QR-Codes passen zu „{query}“.",
+        "clearSearch": "Suche zurücksetzen",
+        "emptyTitle": "Noch keine QR-Codes",
+        "emptyDescription": "Erstellen Sie Ihren ersten QR-Code oder laden Sie eine .txt- oder .csv-Datei mit einer URL pro Zeile hoch.",
+        "uploadHint": "Eine URL pro Zeile (.txt oder .csv)",
+        "uploading": "Wird hochgeladen...",
+        "fileSkipped": "{count} Zeile(n) übersprungen, da sie keine gültigen URLs sind.",
+        "fileNoValidUrls": "Die Datei enthält keine gültigen URLs.",
+        "loadError": "Ihre QR-Codes konnten nicht geladen werden."
     },
     "admin": {
         "title": "Alle Benutzer",
@@ -82,12 +95,23 @@
         "errorInserting": "Fehler beim Einfügen des neuen QR",
         "successInserted": "QR erfolgreich eingefügt",
         "errorDeleting": "Fehler beim Löschen des QR",
-        "successDeleted": "QR erfolgreich gelöscht"
+        "successDeleted": "QR erfolgreich gelöscht",
+        "destinationUrlLabel": "Ziel-URL",
+        "invalidUrl": "Geben Sie eine gültige URL ein, die mit http:// oder https:// beginnt",
+        "shortLink": "Kurzlink",
+        "customize": "Darstellung",
+        "download": "PNG herunterladen",
+        "createQR": "QR-Code erstellen",
+        "creating": "Wird erstellt...",
+        "lowContrast": "Geringer Farbkontrast kann das Scannen dieses Codes erschweren."
     },
     "qrCard": {
         "shortcode": "Kurzcode",
         "created": "Erstellt",
-        "download": "Herunterladen"
+        "download": "Herunterladen",
+        "copyLink": "Link kopieren",
+        "copied": "Kopiert!",
+        "viewDetails": "Details zu {url} anzeigen"
     },
     "qrDetailPage": {
         "title": "QR-Code-Details",
@@ -95,7 +119,10 @@
         "noScans": "Noch keine Scans.",
         "recentScans": "Letzte Scans",
         "backToDashboard": "Zurück zum Dashboard",
-        "qrNotFound": "QR-Code nicht gefunden"
+        "qrNotFound": "QR-Code nicht gefunden",
+        "totalScans": "Scans gesamt",
+        "lastScan": "Letzter Scan",
+        "scansLabel": "Scans"
     },
     "landing": {
         "title": "QR Code Hub – Kostenloser QR-Code-Generator mit Analytik",

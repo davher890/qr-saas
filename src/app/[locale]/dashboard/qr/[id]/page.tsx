@@ -1,10 +1,11 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useRouter } from "@/i18n/routing"
+import { Link } from "@/i18n/routing"
 import { useTranslations } from 'next-intl'
 import { supabase } from "@/lib/supabaseClient"
 import QrDetail from "@/components/QrDetail"
+import LoadingSpinner from "@/components/LoadingSpinner"
 import QrScanStats, { QRScan } from "@/components/QrScanStats"
 
 interface QRCodeData {
@@ -18,11 +19,11 @@ interface QRCodeData {
 }
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
-    const router = useRouter()
     const t = useTranslations()
     const [qr, setQr] = useState<QRCodeData | null>(null)
     const [scans, setScans] = useState<QRScan[]>([])
     const [loading, setLoading] = useState(true)
+    const [notFound, setNotFound] = useState(false)
     const [qrId, setQrId] = useState<string>("")
 
     useEffect(() => {
@@ -43,8 +44,8 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
                 .single()
 
             if (qrError || !qrData) {
-                alert(t('qrDetailPage.qrNotFound'))
-                router.push("/dashboard")
+                setNotFound(true)
+                setLoading(false)
                 return
             }
 
@@ -62,35 +63,46 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         }
 
         fetchData()
-    }, [qrId, router])
+    }, [qrId])
 
-    if (loading) return <p className="p-6">{t('common.loading')}</p>
+    const backLink = (
+        <Link href="/dashboard" className="mb-4 inline-block text-sm text-gray-600 hover:text-gray-900">
+            ← {t('qrDetailPage.backToDashboard')}
+        </Link>
+    )
+
+    if (loading) return <LoadingSpinner />
+
+    if (notFound || !qr) {
+        return (
+            <div>
+                {backLink}
+                <p className="rounded-xl border border-gray-200 bg-white p-8 text-center text-gray-600">
+                    {t('qrDetailPage.qrNotFound')}
+                </p>
+            </div>
+        )
+    }
 
     return (
-        <div className="p-6">
-            <h1 className="text-3xl font-bold mb-4">{t('qrDetailPage.title')}</h1>
+        <div>
+            {backLink}
+            <h1 className="mb-4 text-2xl font-bold text-gray-900">{t('qrDetailPage.title')}</h1>
 
-            <div className="flex flex-col md:flex-row items-start gap-6 mb-8">
+            <div className="flex flex-col items-start gap-6 md:flex-row">
                 <QrDetail
-                    id={qr?.id || ""}
-                    original_url={qr?.original_url || ""}
-                    short_code={qr?.short_code || ""}
-                    created_at={qr?.created_at || ""}
-                    fg_color={qr?.fg_color || "#000000"}
-                    bg_color={qr?.bg_color || "#ffffff"}
-                    size={qr?.size || 128}
+                    key={qr.id}
+                    id={qr.id}
+                    original_url={qr.original_url}
+                    short_code={qr.short_code}
+                    created_at={qr.created_at}
+                    fg_color={qr.fg_color || "#000000"}
+                    bg_color={qr.bg_color || "#ffffff"}
+                    size={qr.size || 128}
                 />
 
                 <QrScanStats scans={scans} />
             </div>
-
-            <button
-                className="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300"
-                onClick={() => router.push("/dashboard")}
-            >
-                <span className="text-gray-800">{t('qrDetailPage.backToDashboard')}</span>
-            </button>
         </div>
     )
 }
-
