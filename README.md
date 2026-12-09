@@ -56,6 +56,30 @@ written to be safe to run more than once.
 The app reads the `qr_codes` schema (`src/lib/dbSchema.ts`). The short-link route `/qr/[code]` uses
 the service key on the server, so `SUPABASE_SERVICE_ROLE_KEY` must be set as a runtime secret.
 
+## Analytics and cookie consent
+
+Google Tag Manager loads when the `GTM_ID` build variable is set (GA4 is configured inside GTM).
+
+- **Consent:** Google Consent Mode v2. Every storage type starts as `denied`; a banner asks the
+  visitor, and only `analytics_storage` is ever granted (the site runs no ads). The choice is kept
+  in `localStorage` (`qrhub_consent`) and can be changed from "Cookie settings" in the landing footer.
+  Code: `src/lib/analytics.ts`, `src/components/ConsentBanner.tsx`.
+- **Custom events** pushed to the `dataLayer` (`track()` in `src/lib/analytics.ts`), with no personal data:
+
+  | Event | Parameters |
+  |---|---|
+  | `sign_up`, `login` | `method` |
+  | `qr_created` | `method` (`single` or `bulk`), `count`, `utm_enabled`, `has_campaign` |
+  | `qr_updated` | `utm_enabled`, `has_campaign` |
+  | `qr_deleted` | — |
+  | `qr_downloaded` | `location` (`card` or `detail`), `size` |
+  | `qr_link_copied` | `location` |
+
+  To send them to GA4, in GTM create a **Custom Event** trigger with event name
+  `sign_up|login|qr_created|qr_updated|qr_deleted|qr_downloaded|qr_link_copied` (regex), and a
+  **Google Analytics: GA4 Event** tag with event name `{{Event}}`, the parameters above as
+  Data Layer Variables, and that trigger.
+
 ## Deploy on Cloudflare Workers
 
 The app runs on Cloudflare Workers through the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare). Config lives in `wrangler.jsonc` and `open-next.config.ts`. Prerendered pages are served read-only from static assets (the app uses no ISR), so no R2, KV or D1 bindings are needed.

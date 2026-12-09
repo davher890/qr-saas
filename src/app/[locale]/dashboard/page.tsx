@@ -5,6 +5,7 @@ import { Link } from "@/i18n/routing"
 import { useTranslations } from 'next-intl'
 import { supabase } from "@/lib/supabaseClient"
 import { isValidUrl } from "@/lib/qr"
+import { track } from "@/lib/analytics"
 import { QR_WITH_LAST_SCAN, withLastScan } from "@/lib/qrQuery"
 import { QRCodeData } from "@/app/interfaces/interfaces"
 import QrGrid from "@/components/QrGrid"
@@ -117,6 +118,7 @@ export default function DashboardPage() {
             setStatus({ type: "error", message: error.message })
             return
         }
+        track({ event: "qr_created", method: "bulk", count: urls.length })
         const message = t('dashboard.fileSuccess', { count: urls.length })
         setStatus({
             type: "success",

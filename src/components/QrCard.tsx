@@ -5,6 +5,7 @@ import { Link } from "@/i18n/routing"
 import { useFormatter, useTranslations } from 'next-intl'
 import { QRCodeCanvas } from "qrcode.react"
 import { displayUrl, downloadCanvas, getShortUrl } from "@/lib/qr"
+import { track } from "@/lib/analytics"
 
 interface QrCardProps {
   id: string
@@ -33,6 +34,7 @@ export default function QrCard({ id, original_url, short_code, created_at, fgCol
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(shortUrl)
+      track({ event: "qr_link_copied", location: "card" })
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch {
@@ -102,7 +104,10 @@ export default function QrCard({ id, original_url, short_code, created_at, fgCol
         </button>
         <button
           type="button"
-          onClick={() => downloadCanvas(qrRef.current, `qr-${short_code}.png`)}
+          onClick={() => {
+            downloadCanvas(qrRef.current, `qr-${short_code}.png`)
+            track({ event: "qr_downloaded", location: "card", size: qrRef.current?.width ?? 0 })
+          }}
           className="flex-1 rounded-br-xl border-l border-gray-100 px-3 py-2 text-blue-600 hover:bg-blue-50"
         >
           {t('qrCard.download')}

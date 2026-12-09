@@ -7,6 +7,7 @@ import { useRouter } from "@/i18n/routing"
 import { useFormatter, useTranslations } from 'next-intl'
 import { contrastRatio, downloadCanvas, getShortUrl, isValidUrl } from "@/lib/qr"
 import { destinationUrl } from "@/lib/utm"
+import { track } from "@/lib/analytics"
 import StatusMessage, { Status } from "./StatusMessage"
 
 interface QrDetailProps {
@@ -77,6 +78,7 @@ export default function QrDetail({ id, original_url, short_code, fg_color, bg_co
       if (error) {
         setStatus({ type: "error", message: `${t('qrDetail.errorUpdating')}: ${error.message}` })
       } else {
+        track({ event: "qr_updated", utm_enabled: utmEnabled, has_campaign: Boolean(campaignState.trim()) })
         setStatus({ type: "success", message: t('qrDetail.successUpdated') })
         router.refresh()
       }
@@ -87,6 +89,7 @@ export default function QrDetail({ id, original_url, short_code, fg_color, bg_co
         setSaving(false)
         setStatus({ type: "error", message: `${t('qrDetail.errorInserting')}: ${error.message}` })
       } else {
+        track({ event: "qr_created", method: "single", count: 1, utm_enabled: utmEnabled, has_campaign: Boolean(campaignState.trim()) })
         router.push("/dashboard")
       }
     }
@@ -103,6 +106,7 @@ export default function QrDetail({ id, original_url, short_code, fg_color, bg_co
       setDeleting(false)
       setStatus({ type: "error", message: `${t('qrDetail.errorDeleting')}: ${error.message}` })
     } else {
+      track({ event: "qr_deleted" })
       router.push("/dashboard")
     }
   }
@@ -110,6 +114,7 @@ export default function QrDetail({ id, original_url, short_code, fg_color, bg_co
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(shortUrl)
+      track({ event: "qr_link_copied", location: "detail" })
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch {
@@ -140,7 +145,10 @@ export default function QrDetail({ id, original_url, short_code, fg_color, bg_co
         </div>
         <button
           type="button"
-          onClick={() => downloadCanvas(canvasRef.current, `qr-${short_code}.png`)}
+          onClick={() => {
+            downloadCanvas(canvasRef.current, `qr-${short_code}.png`)
+            track({ event: "qr_downloaded", location: "detail", size: sizeState })
+          }}
           className="text-sm font-medium text-blue-600 hover:underline"
         >
           {t('qrDetail.download')} · {sizeState}×{sizeState}
