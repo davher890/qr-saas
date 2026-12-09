@@ -1,18 +1,21 @@
 import type { ReactNode } from "react"
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
-import { languageAlternates } from "@/lib/site"
+import { languageAlternates, socialMetadata } from "@/lib/site"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params
     const t = await getTranslations({ locale })
+    const title = t("signup.title")
+    const description = t("signup.metaDescription")
     return {
-        title: t("signup.title"),
+        title,
+        description,
         alternates: {
             canonical: `/${locale}/signup`,
             languages: languageAlternates("/signup"),
         },
-        openGraph: { url: `/${locale}/signup` },
+        ...socialMetadata({ locale, path: "/signup", title, description, siteName: t("common.appName") }),
     }
 }
 

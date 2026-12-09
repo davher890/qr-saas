@@ -24,7 +24,8 @@
         "alreadyHaveAccount": "Already have an account?",
         "loginLink": "Log In",
         "userNotFound": "User not found",
-        "kicker": "Free · Unlimited · No card"
+        "kicker": "Free · Unlimited · No card",
+        "metaDescription": "Sign up free for QR Code Hub: unlimited dynamic QR codes you can edit after printing, with scan analytics and UTM tracking. No card needed."
     },
     "dashboard": {
         "title": "Dashboard",
