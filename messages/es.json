@@ -27,7 +27,7 @@
     },
     "dashboard": {
         "title": "Panel de control",
-        "searchPlaceholder": "Buscar por URL...",
+        "searchPlaceholder": "Buscar por URL o campaña...",
         "createNewQR": "Crear nuevo QR",
         "uploadFile": "Subir archivo",
         "noQRCodes": "Aún no se han creado códigos QR.",
@@ -47,7 +47,9 @@
         "uploading": "Subiendo...",
         "fileSkipped": "{count} línea(s) omitida(s) por no ser URLs válidas.",
         "fileNoValidUrls": "El archivo no contiene URLs válidas.",
-        "loadError": "No se pudieron cargar tus códigos QR."
+        "loadError": "No se pudieron cargar tus códigos QR.",
+        "campaignFilterLabel": "Filtrar por campaña",
+        "allCampaigns": "Todas las campañas"
     },
     "admin": {
         "title": "Todos los usuarios",
@@ -104,7 +106,15 @@
         "download": "Descargar PNG",
         "createQR": "Crear código QR",
         "creating": "Creando...",
-        "lowContrast": "Un contraste bajo entre los colores puede dificultar el escaneo."
+        "lowContrast": "Un contraste bajo entre los colores puede dificultar el escaneo.",
+        "tracking": "Seguimiento de campaña",
+        "campaign": "Campaña",
+        "campaignPlaceholder": "p. ej. Rebajas verano 2026",
+        "placement": "Ubicación",
+        "placementPlaceholder": "p. ej. cartel, folleto, envase",
+        "utmEnabled": "Añadir parámetros UTM al destino",
+        "utmHint": "Los escaneos aparecen como tráfico de campaña en Google Analytics y otras herramientas. Se conservan los parámetros utm_ que ya tenga la URL.",
+        "utmPreview": "Al escanear se abrirá:"
     },
     "qrCard": {
         "shortcode": "Código",
@@ -126,7 +136,26 @@
         "qrNotFound": "Código QR no encontrado",
         "totalScans": "Escaneos totales",
         "lastScan": "Último escaneo",
-        "scansLabel": "Escaneos"
+        "scansLabel": "Escaneos",
+        "uniqueVisitors": "Visitantes únicos",
+        "topCountry": "País principal",
+        "scansOverTime": "Escaneos en el tiempo",
+        "scansByHour": "Escaneos por hora del día",
+        "scansByHourHint": "En la hora local de quien escanea.",
+        "countries": "Países",
+        "cities": "Ciudades",
+        "devices": "Dispositivos",
+        "operatingSystems": "Sistemas operativos",
+        "browsers": "Navegadores",
+        "languages": "Idiomas",
+        "unknown": "Desconocido",
+        "noDetailYet": "La ubicación, el dispositivo y el idioma se registran en los escaneos nuevos. Los anteriores solo tienen la fecha.",
+        "device": {
+            "mobile": "Móvil",
+            "tablet": "Tablet",
+            "desktop": "Ordenador",
+            "bot": "Bot / vista previa de enlace"
+        }
     },
     "landing": {
         "title": "QR Code Hub – Generador de Códigos QR Gratis con Analíticas",

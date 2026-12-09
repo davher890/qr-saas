@@ -26,7 +26,7 @@
     },
     "dashboard": {
         "title": "Dashboard",
-        "searchPlaceholder": "Nach URL suchen...",
+        "searchPlaceholder": "Nach URL oder Kampagne suchen...",
         "createNewQR": "Neuen QR erstellen",
         "uploadFile": "Datei hochladen",
         "noQRCodes": "Noch keine QR-Codes erstellt.",
@@ -46,7 +46,9 @@
         "uploading": "Wird hochgeladen...",
         "fileSkipped": "{count} Zeile(n) übersprungen, da sie keine gültigen URLs sind.",
         "fileNoValidUrls": "Die Datei enthält keine gültigen URLs.",
-        "loadError": "Ihre QR-Codes konnten nicht geladen werden."
+        "loadError": "Ihre QR-Codes konnten nicht geladen werden.",
+        "campaignFilterLabel": "Nach Kampagne filtern",
+        "allCampaigns": "Alle Kampagnen"
     },
     "admin": {
         "title": "Alle Benutzer",
@@ -103,7 +105,15 @@
         "download": "PNG herunterladen",
         "createQR": "QR-Code erstellen",
         "creating": "Wird erstellt...",
-        "lowContrast": "Geringer Farbkontrast kann das Scannen dieses Codes erschweren."
+        "lowContrast": "Geringer Farbkontrast kann das Scannen dieses Codes erschweren.",
+        "tracking": "Kampagnen-Tracking",
+        "campaign": "Kampagne",
+        "campaignPlaceholder": "z. B. Sommerschlussverkauf 2026",
+        "placement": "Platzierung",
+        "placementPlaceholder": "z. B. Plakat, Flyer, Verpackung",
+        "utmEnabled": "UTM-Parameter an das Ziel anhängen",
+        "utmHint": "Scans erscheinen als Kampagnen-Traffic in Google Analytics und anderen Tools. Vorhandene utm_-Parameter in der URL bleiben erhalten.",
+        "utmPreview": "Beim Scannen wird geöffnet:"
     },
     "qrCard": {
         "shortcode": "Kurzcode",
@@ -125,7 +135,26 @@
         "qrNotFound": "QR-Code nicht gefunden",
         "totalScans": "Scans gesamt",
         "lastScan": "Letzter Scan",
-        "scansLabel": "Scans"
+        "scansLabel": "Scans",
+        "uniqueVisitors": "Eindeutige Besucher",
+        "topCountry": "Top-Land",
+        "scansOverTime": "Scans im Zeitverlauf",
+        "scansByHour": "Scans nach Tageszeit",
+        "scansByHourHint": "In der Ortszeit der scannenden Person.",
+        "countries": "Länder",
+        "cities": "Städte",
+        "devices": "Geräte",
+        "operatingSystems": "Betriebssysteme",
+        "browsers": "Browser",
+        "languages": "Sprachen",
+        "unknown": "Unbekannt",
+        "noDetailYet": "Ort, Gerät und Sprache werden für neue Scans erfasst. Frühere Scans haben nur ein Datum.",
+        "device": {
+            "mobile": "Mobil",
+            "tablet": "Tablet",
+            "desktop": "Desktop",
+            "bot": "Bot / Linkvorschau"
+        }
     },
     "landing": {
         "title": "QR Code Hub – Kostenloser QR-Code-Generator mit Analytik",

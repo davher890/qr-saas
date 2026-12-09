@@ -39,6 +39,15 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Database migrations
+
+SQL changes live in `supabase/migrations/`. Run each new file once in the Supabase SQL editor
+(Dashboard → SQL Editor → New query) **before** deploying the code that needs it. The files are
+written to be safe to run more than once.
+
+- `20261209_scan_analytics_utm.sql`: per-scan country, city, time zone, device, OS, browser and
+  language, plus `campaign`, `placement` and `utm_enabled` on QR codes.
+
 ## Deploy on Cloudflare Workers
 
 The app runs on Cloudflare Workers through the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare). Config lives in `wrangler.jsonc` and `open-next.config.ts`. Prerendered pages are served read-only from static assets (the app uses no ISR), so no R2, KV or D1 bindings are needed.

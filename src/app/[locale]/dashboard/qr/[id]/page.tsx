@@ -7,16 +7,7 @@ import { supabase } from "@/lib/supabaseClient"
 import QrDetail from "@/components/QrDetail"
 import LoadingSpinner from "@/components/LoadingSpinner"
 import QrScanStats, { QRScan } from "@/components/QrScanStats"
-
-interface QRCodeData {
-    id: string
-    original_url: string
-    short_code: string
-    created_at: string
-    fg_color: string
-    bg_color: string
-    size: number
-}
+import { QRCodeData } from "@/app/interfaces/interfaces"
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
     const t = useTranslations()
@@ -99,6 +90,9 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
                     fg_color={qr.fg_color || "#000000"}
                     bg_color={qr.bg_color || "#ffffff"}
                     size={qr.size || 128}
+                    campaign={qr.campaign}
+                    placement={qr.placement}
+                    utm_enabled={qr.utm_enabled}
                 />
 
                 <QrScanStats scans={scans} />

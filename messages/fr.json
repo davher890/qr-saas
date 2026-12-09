@@ -26,7 +26,7 @@
     },
     "dashboard": {
         "title": "Tableau de bord",
-        "searchPlaceholder": "Rechercher par URL...",
+        "searchPlaceholder": "Rechercher par URL ou campagne...",
         "createNewQR": "Créer un nouveau QR",
         "uploadFile": "Télécharger un fichier",
         "noQRCodes": "Aucun code QR créé pour le moment.",
@@ -46,7 +46,9 @@
         "uploading": "Importation...",
         "fileSkipped": "{count} ligne(s) ignorée(s) car ce ne sont pas des URL valides.",
         "fileNoValidUrls": "Le fichier ne contient aucune URL valide.",
-        "loadError": "Impossible de charger vos codes QR."
+        "loadError": "Impossible de charger vos codes QR.",
+        "campaignFilterLabel": "Filtrer par campagne",
+        "allCampaigns": "Toutes les campagnes"
     },
     "admin": {
         "title": "Tous les utilisateurs",
@@ -103,7 +105,15 @@
         "download": "Télécharger PNG",
         "createQR": "Créer le code QR",
         "creating": "Création...",
-        "lowContrast": "Un faible contraste entre les couleurs peut rendre ce code difficile à scanner."
+        "lowContrast": "Un faible contraste entre les couleurs peut rendre ce code difficile à scanner.",
+        "tracking": "Suivi de campagne",
+        "campaign": "Campagne",
+        "campaignPlaceholder": "ex. Soldes d'été 2026",
+        "placement": "Emplacement",
+        "placementPlaceholder": "ex. affiche, flyer, emballage",
+        "utmEnabled": "Ajouter des paramètres UTM à la destination",
+        "utmHint": "Les scans apparaissent comme trafic de campagne dans Google Analytics et d'autres outils. Les paramètres utm_ déjà présents dans l'URL sont conservés.",
+        "utmPreview": "Le scan ouvrira :"
     },
     "qrCard": {
         "shortcode": "Code court",
@@ -125,7 +135,26 @@
         "qrNotFound": "Code QR introuvable",
         "totalScans": "Scans au total",
         "lastScan": "Dernier scan",
-        "scansLabel": "Scans"
+        "scansLabel": "Scans",
+        "uniqueVisitors": "Visiteurs uniques",
+        "topCountry": "Premier pays",
+        "scansOverTime": "Scans dans le temps",
+        "scansByHour": "Scans par heure",
+        "scansByHourHint": "À l'heure locale de la personne qui scanne.",
+        "countries": "Pays",
+        "cities": "Villes",
+        "devices": "Appareils",
+        "operatingSystems": "Systèmes d'exploitation",
+        "browsers": "Navigateurs",
+        "languages": "Langues",
+        "unknown": "Inconnu",
+        "noDetailYet": "Le lieu, l'appareil et la langue sont enregistrés pour les nouveaux scans. Les scans précédents n'ont qu'une date.",
+        "device": {
+            "mobile": "Mobile",
+            "tablet": "Tablette",
+            "desktop": "Ordinateur",
+            "bot": "Bot / aperçu de lien"
+        }
     },
     "landing": {
         "title": "QRGen – Générateur de Codes QR Gratuit avec Analytiques",

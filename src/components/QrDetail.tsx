@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabaseClient"
 import { useRouter } from "@/i18n/routing"
 import { useFormatter, useTranslations } from 'next-intl'
 import { contrastRatio, downloadCanvas, getShortUrl, isValidUrl } from "@/lib/qr"
+import { destinationUrl } from "@/lib/utm"
 import StatusMessage, { Status } from "./StatusMessage"
 
 interface QrDetailProps {
@@ -16,10 +17,15 @@ interface QrDetailProps {
   fg_color: string
   bg_color: string
   size: number
+  campaign?: string | null
+  placement?: string | null
+  utm_enabled?: boolean | null
   className?: string
 }
 
-export default function QrDetail({ id, original_url, short_code, fg_color, bg_color, size, created_at, className = "md:w-1/3" }: QrDetailProps) {
+const PLACEMENT_SUGGESTIONS = ["poster", "flyer", "billboard", "packaging", "magazine", "business_card", "menu", "tv", "event"] as const
+
+export default function QrDetail({ id, original_url, short_code, fg_color, bg_color, size, created_at, campaign = null, placement = null, utm_enabled = false, className = "md:w-1/3" }: QrDetailProps) {
   const router = useRouter()
   const t = useTranslations()
   const format = useFormatter()
@@ -36,6 +42,10 @@ export default function QrDetail({ id, original_url, short_code, fg_color, bg_co
   const [fgColorState, setFgColor] = useState(fg_color)
   const [bgColorState, setBgColor] = useState(bg_color)
   const [sizeState, setSize] = useState(size)
+
+  const [campaignState, setCampaign] = useState(campaign ?? "")
+  const [placementState, setPlacement] = useState(placement ?? "")
+  const [utmEnabled, setUtmEnabled] = useState(Boolean(utm_enabled))
 
   const shortUrl = getShortUrl(short_code)
   const urlValid = isValidUrl(url)
@@ -54,6 +64,11 @@ export default function QrDetail({ id, original_url, short_code, fg_color, bg_co
       fg_color: fgColorState,
       bg_color: bgColorState,
       size: sizeState,
+      // Only send the tracking columns once they are in use, so saving still works on a
+      // database without the scan-analytics migration
+      ...(campaignState.trim() || placementState.trim() || utmEnabled || campaign || placement || utm_enabled
+        ? { campaign: campaignState.trim() || null, placement: placementState.trim() || null, utm_enabled: utmEnabled }
+        : {}),
     }
 
     if (!isNew) {
@@ -220,6 +235,61 @@ export default function QrDetail({ id, original_url, short_code, fg_color, bg_co
             className="w-full accent-blue-600"
           />
         </div>
+      </fieldset>
+
+      {/* Campaign tracking */}
+      <fieldset className="flex flex-col gap-3">
+        <legend className="mb-1 text-sm font-medium text-gray-700">{t('qrDetail.tracking')}</legend>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label htmlFor="qr-campaign" className="mb-1 block text-sm text-gray-700">{t('qrDetail.campaign')}</label>
+            <input
+              id="qr-campaign"
+              type="text"
+              maxLength={80}
+              value={campaignState}
+              onChange={(e) => setCampaign(e.target.value)}
+              placeholder={t('qrDetail.campaignPlaceholder')}
+              className={`${inputClass} border-gray-300 focus:border-blue-500 focus:ring-blue-500/30`}
+            />
+          </div>
+          <div>
+            <label htmlFor="qr-placement" className="mb-1 block text-sm text-gray-700">{t('qrDetail.placement')}</label>
+            <input
+              id="qr-placement"
+              type="text"
+              maxLength={80}
+              list="qr-placement-options"
+              value={placementState}
+              onChange={(e) => setPlacement(e.target.value)}
+              placeholder={t('qrDetail.placementPlaceholder')}
+              className={`${inputClass} border-gray-300 focus:border-blue-500 focus:ring-blue-500/30`}
+            />
+            <datalist id="qr-placement-options">
+              {PLACEMENT_SUGGESTIONS.map((value) => <option key={value} value={value} />)}
+            </datalist>
+          </div>
+        </div>
+        <label className="flex items-start gap-2 text-sm text-gray-700">
+          <input
+            type="checkbox"
+            checked={utmEnabled}
+            onChange={(e) => setUtmEnabled(e.target.checked)}
+            className="mt-0.5 h-4 w-4 accent-blue-600"
+          />
+          <span>
+            {t('qrDetail.utmEnabled')}
+            <span className="block text-xs text-gray-500">{t('qrDetail.utmHint')}</span>
+          </span>
+        </label>
+        {utmEnabled && urlValid && (
+          <div className="text-xs">
+            <p className="mb-1 text-gray-500">{t('qrDetail.utmPreview')}</p>
+            <code className="block break-all rounded bg-gray-100 px-2 py-1 text-gray-700">
+              {destinationUrl(url, { short_code, campaign: campaignState, placement: placementState, utm_enabled: true })}
+            </code>
+          </div>
+        )}
       </fieldset>
 
       <StatusMessage status={status} onDismiss={() => setStatus(null)} />

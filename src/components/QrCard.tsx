@@ -19,9 +19,11 @@ interface QrCardProps {
   lastScannedAt?: string | null
   /** Show the destination URL as a link that opens in a new tab */
   showDestinationLink?: boolean
+  campaign?: string | null
+  placement?: string | null
 }
 
-export default function QrCard({ id, original_url, short_code, created_at, fgColor, bgColor, detailHref, lastScannedAt, showDestinationLink }: QrCardProps) {
+export default function QrCard({ id, original_url, short_code, created_at, fgColor, bgColor, detailHref, lastScannedAt, showDestinationLink, campaign, placement }: QrCardProps) {
   const t = useTranslations()
   const format = useFormatter()
   const qrRef = useRef<HTMLCanvasElement>(null)
@@ -60,6 +62,12 @@ export default function QrCard({ id, original_url, short_code, created_at, fgCol
             </p>
           )}
           <p className="mt-1 truncate font-mono text-xs text-gray-500">/qr/{short_code}</p>
+          {(campaign || placement) && (
+            <p className="mt-1 flex flex-wrap justify-center gap-1 text-xs">
+              {campaign && <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-indigo-700">{campaign}</span>}
+              {placement && <span className="rounded-full bg-gray-100 px-2 py-0.5 text-gray-600">{placement}</span>}
+            </p>
+          )}
           <p className="mt-1 text-xs text-gray-400">
             {t('qrCard.created')}: {format.dateTime(new Date(created_at), { dateStyle: "medium" })}
           </p>
