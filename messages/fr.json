@@ -23,7 +23,8 @@
         "submitButton": "S'inscrire",
         "alreadyHaveAccount": "Vous avez déjà un compte?",
         "loginLink": "Se connecter",
-        "userNotFound": "Utilisateur introuvable"
+        "userNotFound": "Utilisateur introuvable",
+        "kicker": "Gratuit · Illimité · Sans carte"
     },
     "dashboard": {
         "title": "Tableau de bord",
@@ -32,7 +33,7 @@
         "uploadFile": "Télécharger un fichier",
         "noQRCodes": "Aucun code QR créé pour le moment.",
         "fileEmpty": "Le fichier est vide",
-        "fileSuccess": "✅ {count} nouveaux codes QR créés à partir du fichier",
+        "fileSuccess": "{count} nouveaux codes QR créés à partir du fichier",
         "logout": "Se déconnecter",
         "myAccount": "Mon compte",
         "admin": "Admin",
@@ -49,7 +50,8 @@
         "fileNoValidUrls": "Le fichier ne contient aucune URL valide.",
         "loadError": "Impossible de charger vos codes QR.",
         "campaignFilterLabel": "Filtrer par campagne",
-        "allCampaigns": "Toutes les campagnes"
+        "allCampaigns": "Toutes les campagnes",
+        "heading": "Vos codes QR"
     },
     "admin": {
         "title": "Tous les utilisateurs",
@@ -162,34 +164,39 @@
         "description": "Créez, personnalisez et suivez des codes QR gratuitement avec QR Code Hub. Codes QR illimités, analytiques complètes, personnalisation et partage facile — aucun plan payant requis.",
         "hero": {
             "title": "Créer, Personnaliser et Suivre des Codes QR — Totalement Gratuit",
-            "subtitle": "Créez des QR codes dynamiques illimités, découvrez qui les scanne — pays, ville, appareil et langue — et marquez chaque scan pour Google Analytics. Sans abonnement, sans limites, 100 % gratuit."
+            "subtitle": "Créez des QR codes dynamiques illimités, découvrez qui les scanne — pays, ville, appareil et langue — et marquez chaque scan pour Google Analytics. Sans abonnement, sans limites, 100 % gratuit.",
+            "eyebrow": "QR codes dynamiques · Statistiques de scan · UTM",
+            "secondaryCta": "Comment ça marche",
+            "liveLabel": "Scans en direct (exemple)",
+            "scanMe": "Scannez-moi — il est vrai"
         },
         "features": {
             "title": "Pourquoi choisir QR Code Hub?",
             "unlimited": {
-                "title": "⚡ Codes QR Illimités",
+                "title": "Codes QR Illimités",
                 "description": "Créez autant de codes QR que vous en avez besoin — totalement gratuit. Pas de plan payant, pas de limites, juste une utilisation illimitée."
             },
             "dynamic": {
-                "title": "🔁 Modifiables après impression",
+                "title": "Modifiables après impression",
                 "description": "Tous les codes sont dynamiques : changez leur destination à tout moment, sans réimprimer un seul flyer ou une seule affiche."
             },
             "personalization": {
-                "title": "🎨 Personnalisation",
+                "title": "Personnalisation",
                 "description": "Personnalisez vos codes QR avec des couleurs et des tailles pour correspondre à votre marque ou style personnel — tout inclus gratuitement."
             },
             "analytics": {
-                "title": "📊 Statistiques complètes",
+                "title": "Statistiques complètes",
                 "description": "Suivez les scans dans le temps et par heure, les visiteurs uniques, et la répartition par pays, ville, appareil, système d'exploitation, navigateur et langue."
             },
             "campaigns": {
-                "title": "🎯 Campagnes et suivi UTM",
+                "title": "Campagnes et suivi UTM",
                 "description": "Regroupez vos codes par campagne et emplacement, et ajoutez automatiquement des paramètres UTM pour que les scans hors ligne apparaissent dans Google Analytics."
             },
             "bulk": {
-                "title": "📄 Création en masse",
+                "title": "Création en masse",
                 "description": "Importez un fichier .txt ou .csv avec une URL par ligne et créez tous vos QR codes en une fois."
-            }
+            },
+            "kicker": "Six atouts, tous gratuits"
         },
         "whyFree": {
             "title": "Pourquoi QR Code Hub est 100% Gratuit",
@@ -238,6 +245,42 @@
         },
         "footer": {
             "copyright": "© {year} QR Code Hub. Tous droits réservés."
+        },
+        "ticker": [
+            "Affiches",
+            "Flyers",
+            "Menus",
+            "Emballages",
+            "Panneaux",
+            "Cartes de visite",
+            "Magazines",
+            "Vitrines",
+            "Événements",
+            "Écrans"
+        ],
+        "how": {
+            "title": "Trois étapes, zéro réimpression",
+            "steps": [
+                {
+                    "title": "Créez",
+                    "description": "Collez un lien, choisissez couleurs et taille. Votre code est prêt en quelques secondes."
+                },
+                {
+                    "title": "Imprimez partout",
+                    "description": "Sur des affiches, des menus, des emballages ou des écrans. Changez la destination plus tard sans réimprimer."
+                },
+                {
+                    "title": "Suivez chaque scan",
+                    "description": "Voyez où, quand et sur quel appareil chaque scan a eu lieu, et envoyez-le à Google Analytics avec des balises UTM."
+                }
+            ]
+        },
+        "cta": {
+            "title": "Créez votre premier code en une minute",
+            "subtitle": "Gratuit, illimité et modifiable après impression. Sans carte bancaire."
+        },
+        "login": {
+            "close": "Fermer"
         }
     },
     "consent": {
@@ -246,5 +289,10 @@
         "accept": "Accepter",
         "reject": "Refuser",
         "settings": "Paramètres des cookies"
+    },
+    "login": {
+        "title": "Bon retour",
+        "kicker": "Vos codes continuent de fonctionner",
+        "noAccount": "Pas encore de compte ?"
     }
 }

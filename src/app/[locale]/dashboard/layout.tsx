@@ -11,9 +11,10 @@ export const metadata: Metadata = {
 export default function DashboardLayout({ children }: { children: ReactNode }) {
     return (
         <BrowserTimeZone>
-            <div className="min-h-screen bg-gray-50 text-gray-800">
+            <div className="relative isolate min-h-screen overflow-x-clip">
                 <DashboardHeader />
-                <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">{children}</main>
+                <div aria-hidden="true" className="halftone-ink fade-radial pointer-events-none absolute right-0 top-16 -z-10 h-80 w-80 opacity-20" />
+                <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
             </div>
         </BrowserTimeZone>
     )

@@ -7,6 +7,7 @@ import { QRCodeCanvas } from "qrcode.react"
 import { supabase } from "@/lib/supabaseClient"
 import { QRCodeData } from "@/app/interfaces/interfaces"
 import QrScanStats, { QRScan } from "@/components/QrScanStats"
+import LoadingSpinner from "@/components/LoadingSpinner"
 
 export default function AdminQrStatsPage({
   params,
@@ -56,43 +57,45 @@ export default function AdminQrStatsPage({
 
   const backButton = (
     <button
-      className="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700"
+      className="mono mb-6 inline-block text-xs uppercase underline-offset-4 hover:underline"
       onClick={() => router.push(`/dashboard/admin/users/${userId}`)}
     >
-      {t("admin.backToUserQrCodes")}
+      ← {t("admin.backToUserQrCodes")}
     </button>
   )
 
-  if (loading) return <p className="p-6">{t("common.loading")}</p>
+  if (loading) return <LoadingSpinner />
   if (error || !qr)
     return (
-      <div className="p-6">
-        <p className="text-red-600 mb-4">{error ?? t("qrDetailPage.qrNotFound")}</p>
+      <div>
+        <p role="alert" className="mono mb-5 border-l-4 border-red bg-paper-deep px-4 py-3 text-xs text-red">{error ?? t("qrDetailPage.qrNotFound")}</p>
         {backButton}
       </div>
     )
 
   return (
     <div>
-      <div className="mb-6">{backButton}</div>
-      <h1 className="text-3xl font-bold mb-4">{t("qrDetailPage.title")}</h1>
+      {backButton}
+      <h1 className="reveal display misreg mb-2 break-words text-[clamp(2rem,7vw,3.25rem)] uppercase mb-8">{t("qrDetailPage.title")}</h1>
 
-      <div className="flex flex-col md:flex-row items-start gap-6 mb-8">
-        <div className="bg-white p-6 rounded-xl shadow w-full md:w-1/3 text-center">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
+        <div className="sheet flex flex-col items-center p-6 text-center">
           <QRCodeCanvas
+            className="border-[1.5px] border-ink"
+            style={{ maxWidth: "100%", height: "auto" }}
             value={process.env.APP_HOSTNAME + "/qr/" + qr.short_code}
             size={qr.size || 128}
             fgColor={qr.fg_color || "#000000"}
             bgColor={qr.bg_color || "#ffffff"}
           />
-          <p className="mt-4 font-semibold break-all text-gray-800">{qr.original_url}</p>
-          <p className="text-sm text-gray-500">
+          <p className="mt-5 break-all font-bold">{qr.original_url}</p>
+          <p className="mono mt-2 text-xs text-ink-soft">
             {t("qrDetail.shortcode")}: {qr.short_code}
           </p>
-          <p className="text-sm text-gray-500">
+          <p className="mono text-xs text-ink-soft">
             {t("qrDetail.createdAt")}: {new Date(qr.created_at).toLocaleString()}
           </p>
-          <p className="mt-4 text-sm text-gray-800">
+          <p className="tag mt-4 bg-yellow">
             {t("admin.totalScans", { count: scans.length })}
           </p>
         </div>

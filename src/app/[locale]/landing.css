@@ -1,0 +1,90 @@
+/*
+ * Landing-page-only effects. The shared risograph look (colours, type, buttons,
+ * crop marks, halftones) lives in globals.css.
+ */
+.landing {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+}
+
+/* Scan line sweeping the poster QR */
+@keyframes landing-scan {
+    0%, 8% { top: 0; opacity: 0; }
+    14% { opacity: 1; }
+    86% { opacity: 1; }
+    92%, 100% { top: calc(100% - 3px); opacity: 0; }
+}
+.landing .scanline {
+    position: absolute;
+    left: -6%;
+    right: -6%;
+    top: 0;
+    height: 3px;
+    background: var(--pink);
+    box-shadow: 0 0 18px 4px color-mix(in srgb, var(--pink) 55%, transparent);
+    animation: landing-scan 3.4s cubic-bezier(0.45, 0, 0.55, 1) 900ms infinite;
+}
+
+/* Scan tickets "print" out one after another */
+@keyframes landing-print {
+    from { clip-path: inset(0 0 100% 0); transform: translateY(-10px) rotate(var(--r, 0deg)); }
+    to { clip-path: inset(0 0 0 0); transform: rotate(var(--r, 0deg)); }
+}
+.landing .ticket {
+    clip-path: inset(0 0 100% 0);
+    animation: landing-print 650ms steps(9, end) forwards;
+    animation-delay: calc(var(--i, 0) * 420ms + 1300ms);
+    transform: rotate(var(--r, 0deg));
+}
+/* Ticket edge: torn perforation */
+.landing .ticket::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 6px;
+    background: radial-gradient(circle at 5px -1px, transparent 4px, var(--paper) 4.5px) 0 0 / 10px 6px repeat-x;
+}
+
+/* Placement ticker */
+@keyframes landing-marquee {
+    to { transform: translateX(-50%); }
+}
+.landing .marquee {
+    display: flex;
+    width: max-content;
+    animation: landing-marquee 38s linear infinite;
+}
+
+/* FAQ accordion marker */
+.landing details > summary {
+    list-style: none;
+    cursor: pointer;
+}
+.landing details > summary::-webkit-details-marker {
+    display: none;
+}
+.landing details .plus {
+    transition: transform 200ms ease;
+}
+.landing details[open] .plus {
+    transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .landing .reveal,
+    .landing .ticket {
+        opacity: 1;
+        clip-path: none;
+        animation: none;
+    }
+    .landing .scanline,
+    .landing .marquee {
+        animation: none;
+    }
+    .landing .scanline {
+        display: none;
+    }
+}

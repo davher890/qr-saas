@@ -5,6 +5,7 @@ import { Link, usePathname, useRouter } from "@/i18n/routing"
 import { useTranslations } from 'next-intl'
 import { supabase } from "@/lib/supabaseClient"
 import LanguageSwitcher from "./LanguageSwitcher"
+import LogoMark from "./LogoMark"
 
 export default function DashboardHeader() {
     const router = useRouter()
@@ -40,17 +41,18 @@ export default function DashboardHeader() {
     }
 
     const navButton = (active: boolean) =>
-        `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-            active ? "bg-gray-100 text-gray-900" : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+        `mono whitespace-nowrap px-2 py-1.5 text-[0.7rem] uppercase sm:text-xs ${
+            active ? "bg-yellow outline-2 outline-ink" : "underline-offset-4 hover:underline"
         }`
 
     return (
-        <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/90 backdrop-blur">
-            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-                <Link href="/dashboard" className="text-xl font-bold text-gray-900 hover:text-blue-600 transition-colors">
-                    {t('dashboard.title')}
+        <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper/95 backdrop-blur">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-6">
+                <Link href="/dashboard" className="flex items-center gap-2">
+                    <LogoMark />
+                    <span className="display whitespace-nowrap text-lg uppercase sm:text-xl">{t('dashboard.title')}</span>
                 </Link>
-                <nav className="flex flex-wrap items-center gap-1 sm:gap-2">
+                <nav className="flex flex-wrap items-center gap-1.5 sm:gap-3">
                     <LanguageSwitcher />
                     {isAdmin && (
                         <Link href="/dashboard/admin" className={navButton(pathname.startsWith("/dashboard/admin"))}>
@@ -61,7 +63,7 @@ export default function DashboardHeader() {
                         {t('dashboard.myAccount')}
                     </Link>
                     <button
-                        className="px-3 py-2 rounded-md text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
+                        className="mono whitespace-nowrap px-2 py-1.5 text-[0.7rem] uppercase text-red underline-offset-4 hover:underline sm:text-xs"
                         onClick={handleLogout}
                     >
                         {t('dashboard.logout')}

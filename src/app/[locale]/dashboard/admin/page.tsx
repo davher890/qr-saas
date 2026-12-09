@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useRouter } from "@/i18n/routing"
 import { useTranslations } from "next-intl"
 import { supabase } from "@/lib/supabaseClient"
+import LoadingSpinner from "@/components/LoadingSpinner"
 
 type AdminUser = {
   id: string
@@ -50,13 +51,13 @@ export default function AdminUsersPage() {
     fetchUsers()
   }, [t])
 
-  if (loading) return <p className="p-6">{t("common.loading")}</p>
+  if (loading) return <LoadingSpinner />
   if (error)
     return (
-      <div className="p-6">
-        <p className="text-red-600 mb-4">{error}</p>
+      <div>
+        <p role="alert" className="mono mb-5 border-l-4 border-red bg-paper-deep px-4 py-3 text-xs text-red">{error}</p>
         <button
-          className="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700"
+          className="btn btn-paper btn-sm"
           onClick={() => router.push("/dashboard")}
         >
           {t("qrDetailPage.backToDashboard")}
@@ -66,34 +67,34 @@ export default function AdminUsersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-6">{t("admin.title")}</h1>
-      <div className="border rounded overflow-hidden">
-        <table className="w-full text-left">
-          <thead className="bg-gray-100 text-gray-900 border-b dark:bg-gray-800 dark:text-gray-100">
+      <h1 className="reveal display misreg mb-2 break-words text-[clamp(2rem,7vw,3.25rem)] uppercase">{t("admin.title")}</h1>
+      <p className="mono mb-8 text-xs uppercase text-ink-soft">
+        {t("admin.totalUsers", { count: users.length })}
+      </p>
+      <div className="sheet overflow-x-auto">
+        <table className="w-full min-w-[36rem] text-left">
+          <thead className="mono bg-ink text-[0.7rem] uppercase text-paper">
             <tr>
-              <th className="p-3 font-semibold">{t("admin.email")}</th>
-              <th className="p-3 font-semibold">{t("common.username")}</th>
-              <th className="p-3 font-semibold">{t("admin.userId")}</th>
+              <th className="p-3 font-normal">{t("admin.email")}</th>
+              <th className="p-3 font-normal">{t("common.username")}</th>
+              <th className="p-3 font-normal">{t("admin.userId")}</th>
             </tr>
           </thead>
           <tbody>
             {users.map((u) => (
               <tr
                 key={u.id}
-                className="border-b last:border-b-0 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60"
+                className="cursor-pointer border-b-[1.5px] border-dashed border-ink-soft last:border-b-0 hover:bg-yellow"
                 onClick={() => router.push(`/dashboard/admin/users/${u.id}`)}
               >
-                <td className="p-3">{u.email || "—"}</td>
+                <td className="p-3 font-semibold">{u.email || "—"}</td>
                 <td className="p-3">{u.username || "—"}</td>
-                <td className="p-3 font-mono text-sm text-gray-600 dark:text-gray-400">{u.id}</td>
+                <td className="mono p-3 text-xs text-ink-soft">{u.id}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="mt-4 text-gray-600">
-        {t("admin.totalUsers", { count: users.length })}
-      </p>
     </div>
   )
 }

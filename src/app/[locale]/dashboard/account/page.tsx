@@ -3,131 +3,106 @@
 import { useEffect, useState } from "react"
 import { useTranslations } from 'next-intl'
 import { supabase } from "@/lib/supabaseClient"
+import LoadingSpinner from "@/components/LoadingSpinner"
+import StatusMessage, { Status } from "@/components/StatusMessage"
 
 export default function AccountPage() {
     const t = useTranslations()
     const [loading, setLoading] = useState(true)
+    const [saving, setSaving] = useState<"profile" | "password" | null>(null)
     const [email, setEmail] = useState("")
     const [username, setUsername] = useState("")
     const [newPassword, setNewPassword] = useState("")
+    const [profileStatus, setProfileStatus] = useState<Status>(null)
+    const [passwordStatus, setPasswordStatus] = useState<Status>(null)
 
     useEffect(() => {
         const loadProfile = async () => {
-            setLoading(true)
-
-            // Get current user
             const { data: { user } } = await supabase.auth.getUser()
             if (!user) {
-                alert(t('signup.userNotFound'))
-                setLoading(false)
-                return
+                setProfileStatus({ type: "error", message: t('signup.userNotFound') })
+            } else {
+                setEmail(user.email || "")
+                setUsername(user.user_metadata.display_name || "")
             }
-
-            setEmail(user.email || "")
-            setUsername(user.user_metadata.display_name || "")
-
             setLoading(false)
         }
-
         loadProfile()
-    }, [])
+    }, [t])
 
-    const updateProfile = async () => {
-        setLoading(true)
-        const { data: { user } } = await supabase.auth.getUser()
-        if (!user) {
-            alert(t('signup.userNotFound'))
-            setLoading(false)
-            return
-        }
-        const { data, error } = await supabase.auth.updateUser({
-            data: {
-                display_name: username
-            }
-        })
-        if (error) {
-            alert(error.message)
-            setLoading(false)
-            return
-        }
-        else {
-            alert(t('account.profileUpdated'))
-            setLoading(false)
-        }
+    const updateProfile = async (e: React.FormEvent) => {
+        e.preventDefault()
+        setSaving("profile")
+        setProfileStatus(null)
+        const { error } = await supabase.auth.updateUser({ data: { display_name: username } })
+        setSaving(null)
+        setProfileStatus(error
+            ? { type: "error", message: error.message }
+            : { type: "success", message: t('account.profileUpdated') })
     }
 
-    const changePassword = async () => {
-        setLoading(true)
-        const { error } = await supabase.auth.updateUser({
-            password: newPassword,
-        })
-
+    const changePassword = async (e: React.FormEvent) => {
+        e.preventDefault()
+        setSaving("password")
+        setPasswordStatus(null)
+        const { error } = await supabase.auth.updateUser({ password: newPassword })
+        setSaving(null)
         if (error) {
-            alert(error.message)
-            setLoading(false)
-        }
-        else {
-            alert(t('account.passwordUpdated'))
+            setPasswordStatus({ type: "error", message: error.message })
+        } else {
+            setPasswordStatus({ type: "success", message: t('account.passwordUpdated') })
             setNewPassword("")
-            setLoading(false)
         }
     }
 
-    if (loading) return <p className="p-6">{t('common.loading')}</p>
+    if (loading) return <LoadingSpinner />
 
     return (
-        <div className="p-6 max-w-xl mx-auto">
-            <h1 className="text-3xl font-bold mb-6">{t('account.title')}</h1>
+        <div className="mx-auto max-w-xl">
+            <h1 className="reveal display misreg mb-10 text-[clamp(2.2rem,7vw,3.75rem)] uppercase">{t('account.title')}</h1>
 
-            <div className="bg-white p-6 rounded-xl shadow space-y-6">
-                {/* Email (read-only) */}
-                <div>
-                    <label className="block text-sm font-medium mb-1 text-gray-800">{t('account.emailLabel')}</label>
-                    <input
-                        type="email"
-                        value={email}
-                        disabled
-                        className="w-full border rounded p-2 bg-gray-100 text-gray-800"
-                    />
-                </div>
+            <div className="flex flex-col gap-10">
+                <form onSubmit={updateProfile} className="reveal crop sheet flex flex-col gap-5 p-6 sm:p-8" style={{ "--i": 1 } as React.CSSProperties}>
+                    <div>
+                        <label htmlFor="account-email" className="label">{t('account.emailLabel')}</label>
+                        <input id="account-email" type="email" value={email} disabled className="field" />
+                    </div>
+                    <div>
+                        <label htmlFor="account-username" className="label">{t('account.usernameLabel')}</label>
+                        <input
+                            id="account-username"
+                            type="text"
+                            autoComplete="nickname"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            className="field"
+                        />
+                    </div>
+                    <StatusMessage status={profileStatus} onDismiss={() => setProfileStatus(null)} />
+                    <button type="submit" disabled={saving !== null} className="btn btn-ink self-start">
+                        {saving === "profile" ? t('common.loading') : t('account.saveProfile')}
+                    </button>
+                </form>
 
-                {/* Username */}
-                <div>
-                    <label className="block text-sm font-medium mb-1 text-gray-800">{t('account.usernameLabel')}</label>
-                    <input
-                        type="text"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        className="w-full border rounded p-2 text-gray-800"
-                    />
-                </div>
-                <button
-                    onClick={updateProfile}
-                    className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-                >
-                    {t('account.saveProfile')}
-                </button>
-
-                <hr />
-
-                {/* Change Password */}
-                <div>
-                    <label className="block text-sm font-medium mb-1 text-gray-800">{t('account.newPasswordLabel')}</label>
-                    <input
-                        type="password"
-                        value={newPassword}
-                        onChange={(e) => setNewPassword(e.target.value)}
-                        className="w-full border rounded p-2 text-gray-800"
-                    />
-                </div>
-                <button
-                    onClick={changePassword}
-                    className="bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-800"
-                >
-                    {t('account.updatePassword')}
-                </button>
+                <form onSubmit={changePassword} className="reveal crop sheet flex flex-col gap-5 p-6 sm:p-8" style={{ "--i": 2 } as React.CSSProperties}>
+                    <div>
+                        <label htmlFor="account-password" className="label">{t('account.newPasswordLabel')}</label>
+                        <input
+                            id="account-password"
+                            type="password"
+                            autoComplete="new-password"
+                            required
+                            value={newPassword}
+                            onChange={(e) => setNewPassword(e.target.value)}
+                            className="field"
+                        />
+                    </div>
+                    <StatusMessage status={passwordStatus} onDismiss={() => setPasswordStatus(null)} />
+                    <button type="submit" disabled={saving !== null} className="btn btn-paper self-start">
+                        {saving === "password" ? t('common.loading') : t('account.updatePassword')}
+                    </button>
+                </form>
             </div>
         </div>
     )
 }
-

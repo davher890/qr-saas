@@ -15,10 +15,10 @@ function GridSkeleton() {
     return (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-hidden="true">
             {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="flex animate-pulse flex-col items-center gap-3 rounded-xl border border-gray-200 bg-white p-4">
-                    <div className="h-32 w-32 rounded bg-gray-200" />
-                    <div className="h-4 w-3/4 rounded bg-gray-200" />
-                    <div className="h-3 w-1/2 rounded bg-gray-100" />
+                <div key={i} className="flex flex-col items-center gap-3 border-[1.5px] border-dashed border-ink-soft p-4">
+                    <div className="skeleton h-32 w-32" />
+                    <div className="skeleton h-4 w-3/4" />
+                    <div className="skeleton h-3 w-1/2" />
                 </div>
             ))}
         </div>
@@ -129,47 +129,29 @@ export default function DashboardPage() {
 
     const hasCodes = qrCodes.length > 0
 
+    const createButton = (
+        <Link href="/dashboard/create" className="btn btn-ink">
+            <span aria-hidden="true">+</span> {t('dashboard.createNewQR')}
+        </Link>
+    )
+
     return (
-        <div className="flex flex-col gap-5">
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                <div className="flex flex-col gap-1 md:w-1/2 lg:w-1/3">
-                    <label htmlFor="qr-search" className="sr-only">{t('dashboard.searchLabel')}</label>
-                    <input
-                        id="qr-search"
-                        type="search"
-                        placeholder={t('dashboard.searchPlaceholder')}
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        disabled={!hasCodes}
-                        className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 disabled:bg-gray-100"
-                    />
-                    {campaigns.length > 0 && (
-                        <>
-                            <label htmlFor="qr-campaign-filter" className="sr-only">{t('dashboard.campaignFilterLabel')}</label>
-                            <select
-                                id="qr-campaign-filter"
-                                value={campaignFilter}
-                                onChange={(e) => setCampaignFilter(e.target.value)}
-                                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
-                            >
-                                <option value="">{t('dashboard.allCampaigns')}</option>
-                                {campaigns.map((c) => <option key={c} value={c}>{c}</option>)}
-                            </select>
-                        </>
-                    )}
+        <div className="flex flex-col gap-8">
+            <div className="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" style={{ "--i": 0 } as React.CSSProperties}>
+                <div>
+                    <h1 className="display misreg text-[clamp(2.2rem,7vw,3.75rem)] uppercase">{t('dashboard.heading')}</h1>
                     {!loading && hasCodes && (
-                        <p className="text-xs text-gray-500" aria-live="polite">
+                        <p className="mono mt-3 text-xs uppercase text-ink-soft" aria-live="polite">
                             {filtering
                                 ? t('dashboard.searchResults', { count: filteredQrCodes.length, total: qrCodes.length })
                                 : t('dashboard.totalCount', { total: qrCodes.length })}
                         </p>
                     )}
                 </div>
-
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-3">
                     <label
                         title={t('dashboard.uploadHint')}
-                        className={`rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus-within:ring-2 focus-within:ring-blue-500 ${uploading ? "pointer-events-none opacity-60" : "cursor-pointer"}`}
+                        className={`btn btn-paper focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-blue ${uploading ? "pointer-events-none opacity-60" : ""}`}
                     >
                         {uploading ? t('dashboard.uploading') : t('dashboard.uploadFile')}
                         <input
@@ -180,34 +162,55 @@ export default function DashboardPage() {
                             disabled={uploading}
                         />
                     </label>
-                    <Link
-                        href="/dashboard/create"
-                        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-                    >
-                        + {t('dashboard.createNewQR')}
-                    </Link>
+                    {createButton}
                 </div>
             </div>
+
+            {hasCodes && (
+                <div className="reveal flex flex-col gap-3 border-y-2 border-ink py-4 sm:flex-row" style={{ "--i": 1 } as React.CSSProperties}>
+                    <div className="flex-1">
+                        <label htmlFor="qr-search" className="sr-only">{t('dashboard.searchLabel')}</label>
+                        <input
+                            id="qr-search"
+                            type="search"
+                            placeholder={t('dashboard.searchPlaceholder')}
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            className="field"
+                        />
+                    </div>
+                    {campaigns.length > 0 && (
+                        <div className="sm:w-64">
+                            <label htmlFor="qr-campaign-filter" className="sr-only">{t('dashboard.campaignFilterLabel')}</label>
+                            <select
+                                id="qr-campaign-filter"
+                                value={campaignFilter}
+                                onChange={(e) => setCampaignFilter(e.target.value)}
+                                className="field"
+                            >
+                                <option value="">{t('dashboard.allCampaigns')}</option>
+                                {campaigns.map((c) => <option key={c} value={c}>{c}</option>)}
+                            </select>
+                        </div>
+                    )}
+                </div>
+            )}
 
             <StatusMessage status={status} onDismiss={() => setStatus(null)} />
 
             {loading ? (
                 <GridSkeleton />
             ) : !hasCodes ? (
-                <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-gray-300 bg-white px-6 py-16 text-center">
-                    <h2 className="text-lg font-semibold text-gray-900">{t('dashboard.emptyTitle')}</h2>
-                    <p className="max-w-md text-sm text-gray-500">{t('dashboard.emptyDescription')}</p>
-                    <Link
-                        href="/dashboard/create"
-                        className="mt-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-                    >
-                        + {t('dashboard.createNewQR')}
-                    </Link>
+                <div className="crop relative flex flex-col items-center gap-4 overflow-hidden border-2 border-dashed border-ink px-6 py-20 text-center">
+                    <div aria-hidden="true" className="halftone-pink fade-radial pointer-events-none absolute inset-0 -z-10 opacity-40" />
+                    <h2 className="display text-3xl uppercase">{t('dashboard.emptyTitle')}</h2>
+                    <p className="max-w-md text-ink-soft">{t('dashboard.emptyDescription')}</p>
+                    <div className="mt-3">{createButton}</div>
                 </div>
             ) : filteredQrCodes.length === 0 ? (
-                <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-gray-300 bg-white px-6 py-12 text-center">
-                    <p className="text-gray-600">{t('dashboard.noResults', { query: [search.trim(), campaignFilter].filter(Boolean).join(" · ") })}</p>
-                    <button type="button" onClick={clearFilters} className="text-sm text-blue-600 hover:underline">
+                <div className="flex flex-col items-center gap-3 border-2 border-dashed border-ink px-6 py-14 text-center">
+                    <p className="text-ink-soft">{t('dashboard.noResults', { query: [search.trim(), campaignFilter].filter(Boolean).join(" · ") })}</p>
+                    <button type="button" onClick={clearFilters} className="btn btn-paper btn-sm">
                         {t('dashboard.clearSearch')}
                     </button>
                 </div>

@@ -23,7 +23,8 @@
         "submitButton": "Sign Up",
         "alreadyHaveAccount": "Already have an account?",
         "loginLink": "Log In",
-        "userNotFound": "User not found"
+        "userNotFound": "User not found",
+        "kicker": "Free · Unlimited · No card"
     },
     "dashboard": {
         "title": "Dashboard",
@@ -32,7 +33,7 @@
         "uploadFile": "Upload File",
         "noQRCodes": "No QR codes created yet.",
         "fileEmpty": "File is empty",
-        "fileSuccess": "✅ Created {count} new QR codes from file",
+        "fileSuccess": "Created {count} new QR codes from file",
         "logout": "Log Out",
         "myAccount": "My Account",
         "admin": "Admin",
@@ -49,7 +50,8 @@
         "fileNoValidUrls": "The file has no valid URLs.",
         "loadError": "Couldn't load your QR codes.",
         "campaignFilterLabel": "Filter by campaign",
-        "allCampaigns": "All campaigns"
+        "allCampaigns": "All campaigns",
+        "heading": "Your QR codes"
     },
     "admin": {
         "title": "All Users",
@@ -162,34 +164,39 @@
         "description": "Create, customize, and track QR codes for free with QR Code Hub. Unlimited QR codes, full analytics, personalization, and easy sharing — no paid plan required.",
         "hero": {
             "title": "Create, Personalize & Track QR Codes — Totally Free",
-            "subtitle": "Generate unlimited dynamic QR codes, see who scans them — country, city, device and language — and tag every scan for Google Analytics. No paid plan, no limits, 100% free."
+            "subtitle": "Generate unlimited dynamic QR codes, see who scans them — country, city, device and language — and tag every scan for Google Analytics. No paid plan, no limits, 100% free.",
+            "eyebrow": "Dynamic QR codes · Scan analytics · UTM",
+            "secondaryCta": "How it works",
+            "liveLabel": "Live scans (example)",
+            "scanMe": "Scan me — it's real"
         },
         "features": {
             "title": "Why Choose QR Code Hub?",
             "unlimited": {
-                "title": "⚡ Unlimited QR Codes",
+                "title": "Unlimited QR Codes",
                 "description": "Create as many QR codes as you need — totally free. No paid plan, no limits, just unlimited usage."
             },
             "dynamic": {
-                "title": "🔁 Edit After Printing",
+                "title": "Edit After Printing",
                 "description": "Every code is dynamic: change where it points at any time, without reprinting a single flyer or poster."
             },
             "personalization": {
-                "title": "🎨 Personalization",
+                "title": "Personalization",
                 "description": "Customize your QR codes with colors and sizes to match your brand or personal style — all included for free."
             },
             "analytics": {
-                "title": "📊 Full Analytics",
+                "title": "Full Analytics",
                 "description": "See scans over time and by hour of day, unique visitors, and a breakdown by country, city, device, operating system, browser and language."
             },
             "campaigns": {
-                "title": "🎯 Campaigns & UTM Tracking",
+                "title": "Campaigns & UTM Tracking",
                 "description": "Group codes by campaign and placement, and add UTM parameters automatically so offline scans show up in Google Analytics."
             },
             "bulk": {
-                "title": "📄 Bulk Creation",
+                "title": "Bulk Creation",
                 "description": "Upload a .txt or .csv file with one URL per line and create all your QR codes at once."
-            }
+            },
+            "kicker": "Six things, all free"
         },
         "whyFree": {
             "title": "Why QR Code Hub is 100% Free",
@@ -238,6 +245,42 @@
         },
         "footer": {
             "copyright": "© {year} QR Code Hub. All rights reserved."
+        },
+        "ticker": [
+            "Posters",
+            "Flyers",
+            "Menus",
+            "Packaging",
+            "Billboards",
+            "Business cards",
+            "Magazines",
+            "Shop windows",
+            "Events",
+            "TV screens"
+        ],
+        "how": {
+            "title": "Three steps, zero reprints",
+            "steps": [
+                {
+                    "title": "Create",
+                    "description": "Paste a link, pick your colours and size. Your code is ready in seconds."
+                },
+                {
+                    "title": "Print anywhere",
+                    "description": "Put it on posters, menus, packaging or screens. Change the destination later without reprinting."
+                },
+                {
+                    "title": "Track every scan",
+                    "description": "See where, when and on what each scan happened, and send it to Google Analytics with UTM tags."
+                }
+            ]
+        },
+        "cta": {
+            "title": "Make your first code in a minute",
+            "subtitle": "Free, unlimited and editable after printing. No card required."
+        },
+        "login": {
+            "close": "Close"
         }
     },
     "consent": {
@@ -246,5 +289,10 @@
         "accept": "Accept",
         "reject": "Reject",
         "settings": "Cookie settings"
+    },
+    "login": {
+        "title": "Welcome back",
+        "kicker": "Your codes are still working",
+        "noAccount": "No account yet?"
     }
 }

@@ -23,7 +23,8 @@
         "submitButton": "Registrarse",
         "alreadyHaveAccount": "¿Ya tienes una cuenta?",
         "loginLink": "Iniciar sesión",
-        "userNotFound": "Usuario no encontrado"
+        "userNotFound": "Usuario no encontrado",
+        "kicker": "Gratis · Ilimitado · Sin tarjeta"
     },
     "dashboard": {
         "title": "Panel de control",
@@ -32,7 +33,7 @@
         "uploadFile": "Subir archivo",
         "noQRCodes": "Aún no se han creado códigos QR.",
         "fileEmpty": "El archivo está vacío",
-        "fileSuccess": "✅ Se crearon {count} códigos QR nuevos desde el archivo",
+        "fileSuccess": "Se crearon {count} códigos QR nuevos desde el archivo",
         "logout": "Cerrar sesión",
         "myAccount": "Mi cuenta",
         "admin": "Admin",
@@ -49,7 +50,8 @@
         "fileNoValidUrls": "El archivo no contiene URLs válidas.",
         "loadError": "No se pudieron cargar tus códigos QR.",
         "campaignFilterLabel": "Filtrar por campaña",
-        "allCampaigns": "Todas las campañas"
+        "allCampaigns": "Todas las campañas",
+        "heading": "Tus códigos QR"
     },
     "admin": {
         "title": "Todos los usuarios",
@@ -162,34 +164,39 @@
         "description": "Crea, personaliza y rastrea códigos QR gratis con QR Code Hub. Códigos QR ilimitados, analíticas completas, personalización y compartir fácil — sin plan de pago requerido.",
         "hero": {
             "title": "Crea, Personaliza y Rastrea Códigos QR — Totalmente Gratis",
-            "subtitle": "Genera códigos QR dinámicos ilimitados, descubre quién los escanea —país, ciudad, dispositivo e idioma— y etiqueta cada escaneo para Google Analytics. Sin planes de pago, sin límites, 100% gratis."
+            "subtitle": "Genera códigos QR dinámicos ilimitados, descubre quién los escanea —país, ciudad, dispositivo e idioma— y etiqueta cada escaneo para Google Analytics. Sin planes de pago, sin límites, 100% gratis.",
+            "eyebrow": "QR dinámicos · Analíticas de escaneo · UTM",
+            "secondaryCta": "Cómo funciona",
+            "liveLabel": "Escaneos en vivo (ejemplo)",
+            "scanMe": "Escanéame — es real"
         },
         "features": {
             "title": "¿Por qué elegir QR Code Hub?",
             "unlimited": {
-                "title": "⚡ Códigos QR Ilimitados",
+                "title": "Códigos QR Ilimitados",
                 "description": "Crea tantos códigos QR como necesites — totalmente gratis. Sin plan de pago, sin límites, solo uso ilimitado."
             },
             "dynamic": {
-                "title": "🔁 Edítalos después de imprimir",
+                "title": "Edítalos después de imprimir",
                 "description": "Todos los códigos son dinámicos: cambia su destino cuando quieras sin reimprimir ni un folleto ni un cartel."
             },
             "personalization": {
-                "title": "🎨 Personalización",
+                "title": "Personalización",
                 "description": "Personaliza tus códigos QR con colores y tamaños para que coincidan con tu marca o estilo personal — todo incluido gratis."
             },
             "analytics": {
-                "title": "📊 Analíticas completas",
+                "title": "Analíticas completas",
                 "description": "Consulta los escaneos en el tiempo y por hora del día, los visitantes únicos y el desglose por país, ciudad, dispositivo, sistema operativo, navegador e idioma."
             },
             "campaigns": {
-                "title": "🎯 Campañas y seguimiento UTM",
+                "title": "Campañas y seguimiento UTM",
                 "description": "Agrupa los códigos por campaña y ubicación, y añade parámetros UTM automáticamente para que los escaneos offline aparezcan en Google Analytics."
             },
             "bulk": {
-                "title": "📄 Creación masiva",
+                "title": "Creación masiva",
                 "description": "Sube un archivo .txt o .csv con una URL por línea y crea todos tus códigos QR de una vez."
-            }
+            },
+            "kicker": "Seis cosas, todas gratis"
         },
         "whyFree": {
             "title": "Por qué QR Code Hub es 100% Gratis",
@@ -238,6 +245,42 @@
         },
         "footer": {
             "copyright": "© {year} QR Code Hub. Todos los derechos reservados."
+        },
+        "ticker": [
+            "Carteles",
+            "Folletos",
+            "Cartas de restaurante",
+            "Envases",
+            "Vallas",
+            "Tarjetas de visita",
+            "Revistas",
+            "Escaparates",
+            "Eventos",
+            "Pantallas"
+        ],
+        "how": {
+            "title": "Tres pasos, cero reimpresiones",
+            "steps": [
+                {
+                    "title": "Crea",
+                    "description": "Pega un enlace y elige colores y tamaño. Tu código está listo en segundos."
+                },
+                {
+                    "title": "Imprime donde quieras",
+                    "description": "Ponlo en carteles, cartas, envases o pantallas. Cambia el destino después sin reimprimir."
+                },
+                {
+                    "title": "Mide cada escaneo",
+                    "description": "Descubre dónde, cuándo y con qué se escaneó, y envíalo a Google Analytics con etiquetas UTM."
+                }
+            ]
+        },
+        "cta": {
+            "title": "Crea tu primer código en un minuto",
+            "subtitle": "Gratis, ilimitado y editable después de imprimir. Sin tarjeta."
+        },
+        "login": {
+            "close": "Cerrar"
         }
     },
     "consent": {
@@ -246,5 +289,10 @@
         "accept": "Aceptar",
         "reject": "Rechazar",
         "settings": "Configurar cookies"
+    },
+    "login": {
+        "title": "Hola de nuevo",
+        "kicker": "Tus códigos siguen funcionando",
+        "noAccount": "¿Aún no tienes cuenta?"
     }
 }
