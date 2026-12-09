@@ -47,7 +47,8 @@ written to be safe to run more than once.
 
 - `20261209_scan_analytics_utm.sql`: per-scan country, city, time zone, device, OS, browser and
   language, plus `campaign`, `placement` and `utm_enabled` on QR codes.
-- `20261210_qrcode_schema_rls.sql`: moves every table from `public` to the `qrcode` schema and
+- `20261210_qrcode_schema_rls.sql`: moves `qr_codes`, `qr_scans` and `admins` from `public` to the
+  `qrcode` schema (the Supabase project is shared, so other tables stay) and
   turns on row-level security, so each user reaches only their own QR codes and scans and the
   public key reaches nothing. Add `qrcode` under Project Settings → Data API → Exposed schemas
   first; then deploy, then run it (the app is down in between).

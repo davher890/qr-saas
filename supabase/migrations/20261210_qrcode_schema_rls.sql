@@ -1,4 +1,6 @@
--- 1. Move every table from the public schema to a new `qrcode` schema.
+-- 1. Move this app's tables (qr_codes, qr_scans, admins) from public to a new `qrcode`
+--    schema. Only these three: the Supabase project is shared with another app, so any
+--    other table in public is left alone.
 -- 2. Lock it down with row-level security: each user reaches only their own QR codes
 --    and scans, and the public (anon) key reaches nothing.
 --
@@ -12,7 +14,7 @@
 --   3. Run this file in the SQL editor right away. It is one transaction: if anything
 --      fails, nothing changes.
 --
--- Safe to run more than once: tables already in `qrcode` are left where they are.
+-- Safe to run more than once: tables already in `qrcode` are skipped.
 
 begin;
 
@@ -29,6 +31,7 @@ begin
   from pg_proc p
   join pg_namespace n on n.oid = p.pronamespace
   join pg_tables t on t.schemaname = 'public'
+                  and t.tablename in ('qr_codes', 'qr_scans', 'admins')
   where n.nspname not in ('pg_catalog', 'information_schema', 'auth', 'storage', 'realtime',
                           'extensions', 'graphql', 'graphql_public', 'pgbouncer', 'vault',
                           'supabase_functions', 'net', 'pgsodium', 'pgsodium_masks', 'cron')
@@ -38,12 +41,15 @@ begin
   end if;
 end $$;
 
--- Move all tables (their indexes, constraints, policies and owned sequences move with them)
+-- Move the tables (their indexes, constraints, policies and owned sequences move with them)
 do $$
 declare
   tbl record;
 begin
-  for tbl in select tablename from pg_tables where schemaname = 'public' loop
+  for tbl in
+    select tablename from pg_tables
+    where schemaname = 'public' and tablename in ('qr_codes', 'qr_scans', 'admins')
+  loop
     raise notice 'Moving public.% to qrcode', tbl.tablename;
     execute format('alter table public.%I set schema qrcode', tbl.tablename);
   end loop;
