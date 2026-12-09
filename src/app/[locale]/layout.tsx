@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
-import { INDEXED_LOCALES, getSiteUrl, languageAlternates } from '@/lib/site';
+import { INDEXED_LOCALES, getSiteUrl, languageAlternates, socialMetadata } from '@/lib/site';
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
 import "../globals.css";
 import { GoogleTagManagerNoScript, GoogleTagManagerScript, hasGoogleTagManager } from '@/components/GoogleTagManager';
 import ConsentBanner from "@/components/ConsentBanner";
 import { archivo, martianMono } from "@/lib/fonts";
-
-const OG_LOCALES: Record<string, string> = { en: "en_US", es: "es_ES", fr: "fr_FR", de: "de_DE" };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
@@ -28,16 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
             canonical: `/${locale}`,
             languages: languageAlternates(""),
         },
-        openGraph: {
-            type: "website",
-            siteName: appName,
-            title,
-            description,
-            url: `/${locale}`,
-            locale: OG_LOCALES[locale] ?? locale,
-        },
-        twitter: { card: "summary", title, description },
-        // fr/de exist but aren't offered in the language switcher yet
+        ...socialMetadata({ locale, path: "", title, description, siteName: appName }),
+        // Only locales offered in the language switcher are indexed
         robots: indexed ? { index: true, follow: true } : { index: false, follow: true },
     };
 }

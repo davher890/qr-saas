@@ -24,7 +24,8 @@
         "alreadyHaveAccount": "Haben Sie bereits ein Konto?",
         "loginLink": "Anmelden",
         "userNotFound": "Benutzer nicht gefunden",
-        "kicker": "Kostenlos · Unbegrenzt · Ohne Karte"
+        "kicker": "Kostenlos · Unbegrenzt · Ohne Karte",
+        "metaDescription": "Kostenlos bei QR Code Hub registrieren: unbegrenzte dynamische QR-Codes, nach dem Druck änderbar, mit Scan-Statistiken und UTM. Ohne Karte."
     },
     "dashboard": {
         "title": "Dashboard",
@@ -161,7 +162,7 @@
     },
     "landing": {
         "title": "QR Code Hub – Kostenloser QR-Code-Generator mit Analytik",
-        "description": "Erstellen, anpassen und verfolgen Sie QR-Codes kostenlos mit QR Code Hub. Unbegrenzte QR-Codes, vollständige Analytik, Personalisierung und einfaches Teilen — kein kostenpflichtiger Plan erforderlich.",
+        "description": "Kostenlose QR-Codes erstellen, gestalten und auswerten: unbegrenzt, nach dem Druck änderbar, mit Statistiken nach Land, Stadt und Gerät.",
         "hero": {
             "title": "Erstellen, Personalisieren und Verfolgen Sie QR-Codes — Völlig Kostenlos",
             "subtitle": "Erstelle unbegrenzt dynamische QR-Codes, sieh, wer sie scannt — Land, Stadt, Gerät und Sprache — und markiere jeden Scan für Google Analytics. Kein Bezahlplan, keine Limits, 100 % kostenlos.",

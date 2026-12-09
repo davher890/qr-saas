@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type CSSProperties } from "react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { QRCodeSVG } from "qrcode.react"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
 import { Link } from "@/i18n/routing"
@@ -60,6 +60,7 @@ function LoginPanel({ onClose }: { onClose: () => void }) {
 
 export default function LandingPage() {
     const t = useTranslations()
+    const locale = useLocale()
     const [loginOpen, setLoginOpen] = useState(false)
 
     const faq = t.raw("landing.faq.questions") as { question: string; answer: string }[]
@@ -67,27 +68,54 @@ export default function LandingPage() {
     const steps = t.raw("landing.how.steps") as { title: string; description: string }[]
     const whyFree = t.raw("landing.whyFree.features") as string[]
 
-    const structuredData = [
-        {
-            "@context": "https://schema.org",
-            "@type": "WebApplication",
-            name: t("common.appName"),
-            url: getSiteUrl(),
-            description: t("landing.description"),
-            applicationCategory: "BusinessApplication",
-            operatingSystem: "Web",
-            offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faq.map((item) => ({
-                "@type": "Question",
-                name: item.question,
-                acceptedAnswer: { "@type": "Answer", text: item.answer },
-            })),
-        },
-    ]
+    // One linked graph: the organization behind the product, the site, the app and the FAQ
+    const site = getSiteUrl()
+    const pageUrl = `${site}/${locale}`
+    const organization = { "@id": `${site}/#organization` }
+    const structuredData = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                ...organization,
+                name: t("common.appName"),
+                url: site,
+                logo: { "@type": "ImageObject", url: `${site}/apple-icon.png`, width: 180, height: 180 },
+            },
+            {
+                "@type": "WebSite",
+                "@id": `${site}/#website`,
+                name: t("common.appName"),
+                url: site,
+                inLanguage: ["en", "es", "fr", "de"],
+                publisher: organization,
+            },
+            {
+                "@type": "WebApplication",
+                "@id": `${pageUrl}#app`,
+                name: t("common.appName"),
+                url: pageUrl,
+                description: t("landing.description"),
+                inLanguage: locale,
+                applicationCategory: "BusinessApplication",
+                operatingSystem: "Web",
+                image: `${site}/og-image.png`,
+                publisher: organization,
+                offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+            },
+            {
+                "@type": "FAQPage",
+                "@id": `${pageUrl}#faq`,
+                url: pageUrl,
+                inLanguage: locale,
+                mainEntity: faq.map((item) => ({
+                    "@type": "Question",
+                    name: item.question,
+                    acceptedAnswer: { "@type": "Answer", text: item.answer },
+                })),
+            },
+        ],
+    }
 
     return (
         <div className="landing">
