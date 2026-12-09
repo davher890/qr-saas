@@ -6,7 +6,8 @@ import { INDEXED_LOCALES, getSiteUrl, languageAlternates } from '@/lib/site';
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
 import "../globals.css";
-import { GoogleTagManagerNoScript, GoogleTagManagerScript } from '@/components/GoogleTagManager';
+import { GoogleTagManagerNoScript, GoogleTagManagerScript, hasGoogleTagManager } from '@/components/GoogleTagManager';
+import ConsentBanner from "@/components/ConsentBanner";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -81,6 +82,7 @@ export default async function RootLayout({
                 <GoogleTagManagerNoScript />
                 <NextIntlClientProvider messages={messages}>
                     {children}
+                    {hasGoogleTagManager && <ConsentBanner />}
                 </NextIntlClientProvider>
                 <GoogleTagManagerScript />
             </body>

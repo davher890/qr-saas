@@ -239,5 +239,12 @@
         "footer": {
             "copyright": "© {year} QR Code Hub. Tous droits réservés."
         }
+    },
+    "consent": {
+        "title": "Cookies",
+        "text": "Nous utilisons des cookies d'analyse (Google Analytics) pour comprendre comment QR Code Hub est utilisé et l'améliorer. Ils ne sont déposés que si vous acceptez. Vous pouvez modifier votre choix à tout moment via « Paramètres des cookies » en bas de page.",
+        "accept": "Accepter",
+        "reject": "Refuser",
+        "settings": "Paramètres des cookies"
     }
 }

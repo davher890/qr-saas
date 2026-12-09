@@ -4,6 +4,7 @@ import { useState } from "react"
 import { useRouter } from "@/i18n/routing"
 import { useTranslations } from 'next-intl'
 import { supabase } from "@/lib/supabaseClient"
+import { track } from "@/lib/analytics"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
 
 export default function SignupPage() {
@@ -24,6 +25,7 @@ export default function SignupPage() {
       alert(error.message)
       return
     }
+    track({ event: "sign_up", method: "email" })
 
     // Optional: create user metadata in `users` table
     if (data.user && username !== "") {

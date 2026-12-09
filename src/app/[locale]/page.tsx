@@ -7,6 +7,8 @@ import { supabase } from "@/lib/supabaseClient"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
 import { Link } from "@/i18n/routing"
 import { getSiteUrl } from "@/lib/site"
+import { track } from "@/lib/analytics"
+import { CookieSettingsButton } from "@/components/ConsentBanner"
 
 const FEATURES = ["unlimited", "dynamic", "personalization", "analytics", "campaigns", "bulk"] as const
 
@@ -19,6 +21,7 @@ export default function LandingPage() {
     const handleLogin = async () => {
         const { error } = await supabase.auth.signInWithPassword({ email, password })
         if (!error) {
+            track({ event: "login", method: "email" })
             router.push("/dashboard")
         } else {
             alert(error.message)
@@ -166,6 +169,8 @@ export default function LandingPage() {
                 {/* Footer */}
                 <footer className="bg-gray-100 py-6 text-center text-sm text-gray-600">
                     {t('landing.footer.copyright', { year: new Date().getFullYear() })}
+                    {" · "}
+                    <CookieSettingsButton />
                 </footer>
             </div>
         </>
