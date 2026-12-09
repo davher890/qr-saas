@@ -8,6 +8,8 @@ import LanguageSwitcher from "@/components/LanguageSwitcher"
 import { Link } from "@/i18n/routing"
 import { getSiteUrl } from "@/lib/site"
 
+const FEATURES = ["unlimited", "dynamic", "personalization", "analytics", "campaigns", "bulk"] as const
+
 export default function LandingPage() {
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
@@ -124,19 +126,13 @@ export default function LandingPage() {
                     {/* Features Section */}
                     <section className="py-16 px-6 max-w-6xl mx-auto">
                         <h2 className="text-3xl font-bold text-center mb-12">{t('landing.features.title')}</h2>
-                        <div className="grid md:grid-cols-3 gap-8">
-                            <article className="bg-white p-6 rounded-2xl shadow">
-                                <h3 className="text-xl font-semibold mb-2">{t('landing.features.unlimited.title')}</h3>
-                                <p>{t('landing.features.unlimited.description')}</p>
-                            </article>
-                            <article className="bg-white p-6 rounded-2xl shadow">
-                                <h3 className="text-xl font-semibold mb-2">{t('landing.features.personalization.title')}</h3>
-                                <p>{t('landing.features.personalization.description')}</p>
-                            </article>
-                            <article className="bg-white p-6 rounded-2xl shadow">
-                                <h3 className="text-xl font-semibold mb-2">{t('landing.features.analytics.title')}</h3>
-                                <p>{t('landing.features.analytics.description')}</p>
-                            </article>
+                        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                            {FEATURES.map((key) => (
+                                <article key={key} className="bg-white p-6 rounded-2xl shadow">
+                                    <h3 className="text-xl font-semibold mb-2">{t(`landing.features.${key}.title`)}</h3>
+                                    <p>{t(`landing.features.${key}.description`)}</p>
+                                </article>
+                            ))}
                         </div>
                     </section>
 

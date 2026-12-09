@@ -157,43 +157,56 @@
         }
     },
     "landing": {
-        "title": "QRGen – Générateur de Codes QR Gratuit avec Analytiques",
-        "description": "Créez, personnalisez et suivez des codes QR gratuitement avec QRGen. Codes QR illimités, analytiques complètes, personnalisation et partage facile — aucun plan payant requis.",
+        "title": "QR Code Hub – Générateur de Codes QR Gratuit avec Analytiques",
+        "description": "Créez, personnalisez et suivez des codes QR gratuitement avec QR Code Hub. Codes QR illimités, analytiques complètes, personnalisation et partage facile — aucun plan payant requis.",
         "hero": {
             "title": "Créer, Personnaliser et Suivre des Codes QR — Totalement Gratuit",
-            "subtitle": "QRGen vous permet de générer des codes QR illimités avec des analytiques complètes, une personnalisation personnalisée et un partage facile. Pas de plan payant, pas de limites, 100% gratuit."
+            "subtitle": "Créez des QR codes dynamiques illimités, découvrez qui les scanne — pays, ville, appareil et langue — et marquez chaque scan pour Google Analytics. Sans abonnement, sans limites, 100 % gratuit."
         },
         "features": {
-            "title": "Pourquoi choisir QRGen?",
+            "title": "Pourquoi choisir QR Code Hub?",
             "unlimited": {
                 "title": "⚡ Codes QR Illimités",
                 "description": "Créez autant de codes QR que vous en avez besoin — totalement gratuit. Pas de plan payant, pas de limites, juste une utilisation illimitée."
+            },
+            "dynamic": {
+                "title": "🔁 Modifiables après impression",
+                "description": "Tous les codes sont dynamiques : changez leur destination à tout moment, sans réimprimer un seul flyer ou une seule affiche."
             },
             "personalization": {
                 "title": "🎨 Personnalisation",
                 "description": "Personnalisez vos codes QR avec des couleurs et des tailles pour correspondre à votre marque ou style personnel — tout inclus gratuitement."
             },
             "analytics": {
-                "title": "📊 Analytiques Complètes",
-                "description": "Suivez les scans par temps, emplacement et appareil. Obtenez des informations pour mesurer les performances, complètement gratuit."
+                "title": "📊 Statistiques complètes",
+                "description": "Suivez les scans dans le temps et par heure, les visiteurs uniques, et la répartition par pays, ville, appareil, système d'exploitation, navigateur et langue."
+            },
+            "campaigns": {
+                "title": "🎯 Campagnes et suivi UTM",
+                "description": "Regroupez vos codes par campagne et emplacement, et ajoutez automatiquement des paramètres UTM pour que les scans hors ligne apparaissent dans Google Analytics."
+            },
+            "bulk": {
+                "title": "📄 Création en masse",
+                "description": "Importez un fichier .txt ou .csv avec une URL par ligne et créez tous vos QR codes en une fois."
             }
         },
         "whyFree": {
-            "title": "Pourquoi QRGen est 100% Gratuit",
-            "description": "QRGen est conçu pour être simple, rapide et gratuit. Tout le monde peut créer, personnaliser, suivre et télécharger des codes QR sans payer un centime.",
+            "title": "Pourquoi QR Code Hub est 100% Gratuit",
+            "description": "QR Code Hub est conçu pour être simple, rapide et gratuit. Tout le monde peut créer, personnaliser, suivre et télécharger des QR codes sans payer un centime.",
             "features": [
-                "Codes QR statiques et dynamiques illimités",
-                "Analytiques de scan complètes avec suivi de l'emplacement et de l'appareil",
-                "Options de personnalisation des couleurs et de la taille",
-                "Téléchargement ou partage rapide de codes QR",
-                "Aucune inscription requise pour une utilisation de base"
+                "QR codes dynamiques illimités, modifiables après impression",
+                "Statistiques de scan par lieu, appareil, langue et heure de la journée",
+                "Regroupement par campagne et balisage UTM automatique pour Google Analytics",
+                "Personnalisation des couleurs et de la taille",
+                "Création en masse depuis un fichier .txt ou .csv",
+                "Téléchargement ou partage rapide des QR codes"
             ]
         },
         "faq": {
             "title": "Questions Fréquemment Posées",
             "questions": [
                 {
-                    "question": "QRGen est-il vraiment gratuit?",
+                    "question": "QR Code Hub est-il vraiment gratuit?",
                     "answer": "Oui! Toutes les fonctionnalités sont gratuites pour le moment. Vous pouvez créer des codes QR illimités, suivre les scans et les personnaliser sans rien payer."
                 },
                 {
@@ -205,8 +218,16 @@
                     "answer": "Oui! Vous pouvez définir des couleurs et une taille pour vos codes QR pour correspondre à votre marque ou préférences de conception — tout inclus gratuitement."
                 },
                 {
-                    "question": "Puis-je suivre les scans de codes QR?",
-                    "answer": "Absolument. Le tableau de bord analytique affiche les scans par temps, emplacement et type d'appareil, afin que vous puissiez mesurer l'engagement sans aucun coût."
+                    "question": "Puis-je suivre les scans de mes QR codes ?",
+                    "answer": "Absolument. Le tableau de bord affiche les scans dans le temps et par heure, les visiteurs uniques, ainsi que le lieu et l'appareil de chaque scan : pays, ville, appareil, système d'exploitation, navigateur et langue."
+                },
+                {
+                    "question": "Puis-je changer la destination d'un QR code après l'avoir imprimé ?",
+                    "answer": "Oui. Tous les codes sont dynamiques : vous pouvez modifier l'URL de destination à tout moment et le code imprimé continue de fonctionner."
+                },
+                {
+                    "question": "Puis-je voir les scans dans Google Analytics ?",
+                    "answer": "Oui. Activez les paramètres UTM sur un code : chaque scan arrive sur votre site avec utm_source, utm_medium (l'emplacement), utm_campaign et utm_content, et apparaît comme trafic de campagne dans Google Analytics et des outils similaires."
                 },
                 {
                     "question": "Les codes QR expirent-ils?",
@@ -215,7 +236,7 @@
             ]
         },
         "footer": {
-            "copyright": "© {year} QRGen. Tous droits réservés."
+            "copyright": "© {year} QR Code Hub. Tous droits réservés."
         }
     }
 }
