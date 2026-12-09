@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "qr-saas",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "qr-saas"
+    }
+  ],
+  // Keep runtime variables set in the Cloudflare dashboard; otherwise every
+  // deploy removes plain-text variables that aren't listed in this file.
+  "keep_vars": true,
+  "observability": {
+    "enabled": true
+  }
+}

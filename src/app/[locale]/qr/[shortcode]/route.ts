@@ -12,7 +12,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ shortcod
   if (!qrData) return NextResponse.json({ error: "QR not found" }, { status: 404 })
 
   // Get IP & User-Agent
-  const ip = req.headers.get("x-forwarded-for") || req.headers.get("host") || "unknown"
+  // Cloudflare sets cf-connecting-ip; x-forwarded-for can hold a proxy chain, so take its first entry
+  const ip =
+    req.headers.get("cf-connecting-ip") ||
+    req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+    "unknown"
   const ua = req.headers.get("user-agent") || "unknown"
 
   // Log scan
