@@ -1,5 +1,5 @@
 /** Locales offered in the language switcher; the only ones we ask search engines to index. */
-export const INDEXED_LOCALES = ["en", "es"] as const
+export const INDEXED_LOCALES = ["en", "es", "fr", "de"] as const
 
 /** Public base URL of the site, without a trailing slash. */
 export function getSiteUrl() {

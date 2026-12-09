@@ -22,7 +22,8 @@
         "passwordPlaceholder": "Passwort",
         "submitButton": "Registrieren",
         "alreadyHaveAccount": "Haben Sie bereits ein Konto?",
-        "loginLink": "Anmelden"
+        "loginLink": "Anmelden",
+        "userNotFound": "Benutzer nicht gefunden"
     },
     "dashboard": {
         "title": "Dashboard",

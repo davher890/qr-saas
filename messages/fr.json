@@ -22,7 +22,8 @@
         "passwordPlaceholder": "Mot de passe",
         "submitButton": "S'inscrire",
         "alreadyHaveAccount": "Vous avez déjà un compte?",
-        "loginLink": "Se connecter"
+        "loginLink": "Se connecter",
+        "userNotFound": "Utilisateur introuvable"
     },
     "dashboard": {
         "title": "Tableau de bord",
