@@ -26,6 +26,8 @@ export default function QrGrid({ qrCodes, getDetailHref, showDestinationLink }: 
                     detailHref={getDetailHref?.(qr.id)}
                     lastScannedAt={qr.last_scanned_at}
                     showDestinationLink={showDestinationLink}
+                    campaign={qr.campaign}
+                    placement={qr.placement}
                 />
             ))}
         </div>

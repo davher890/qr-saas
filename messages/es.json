@@ -27,7 +27,7 @@
     },
     "dashboard": {
         "title": "Panel de control",
-        "searchPlaceholder": "Buscar por URL...",
+        "searchPlaceholder": "Buscar por URL o campaña...",
         "createNewQR": "Crear nuevo QR",
         "uploadFile": "Subir archivo",
         "noQRCodes": "Aún no se han creado códigos QR.",
@@ -47,7 +47,9 @@
         "uploading": "Subiendo...",
         "fileSkipped": "{count} línea(s) omitida(s) por no ser URLs válidas.",
         "fileNoValidUrls": "El archivo no contiene URLs válidas.",
-        "loadError": "No se pudieron cargar tus códigos QR."
+        "loadError": "No se pudieron cargar tus códigos QR.",
+        "campaignFilterLabel": "Filtrar por campaña",
+        "allCampaigns": "Todas las campañas"
     },
     "admin": {
         "title": "Todos los usuarios",
@@ -104,7 +106,15 @@
         "download": "Descargar PNG",
         "createQR": "Crear código QR",
         "creating": "Creando...",
-        "lowContrast": "Un contraste bajo entre los colores puede dificultar el escaneo."
+        "lowContrast": "Un contraste bajo entre los colores puede dificultar el escaneo.",
+        "tracking": "Seguimiento de campaña",
+        "campaign": "Campaña",
+        "campaignPlaceholder": "p. ej. Rebajas verano 2026",
+        "placement": "Ubicación",
+        "placementPlaceholder": "p. ej. cartel, folleto, envase",
+        "utmEnabled": "Añadir parámetros UTM al destino",
+        "utmHint": "Los escaneos aparecen como tráfico de campaña en Google Analytics y otras herramientas. Se conservan los parámetros utm_ que ya tenga la URL.",
+        "utmPreview": "Al escanear se abrirá:"
     },
     "qrCard": {
         "shortcode": "Código",
@@ -126,14 +136,33 @@
         "qrNotFound": "Código QR no encontrado",
         "totalScans": "Escaneos totales",
         "lastScan": "Último escaneo",
-        "scansLabel": "Escaneos"
+        "scansLabel": "Escaneos",
+        "uniqueVisitors": "Visitantes únicos",
+        "topCountry": "País principal",
+        "scansOverTime": "Escaneos en el tiempo",
+        "scansByHour": "Escaneos por hora del día",
+        "scansByHourHint": "En la hora local de quien escanea.",
+        "countries": "Países",
+        "cities": "Ciudades",
+        "devices": "Dispositivos",
+        "operatingSystems": "Sistemas operativos",
+        "browsers": "Navegadores",
+        "languages": "Idiomas",
+        "unknown": "Desconocido",
+        "noDetailYet": "La ubicación, el dispositivo y el idioma se registran en los escaneos nuevos. Los anteriores solo tienen la fecha.",
+        "device": {
+            "mobile": "Móvil",
+            "tablet": "Tablet",
+            "desktop": "Ordenador",
+            "bot": "Bot / vista previa de enlace"
+        }
     },
     "landing": {
         "title": "QR Code Hub – Generador de Códigos QR Gratis con Analíticas",
         "description": "Crea, personaliza y rastrea códigos QR gratis con QR Code Hub. Códigos QR ilimitados, analíticas completas, personalización y compartir fácil — sin plan de pago requerido.",
         "hero": {
             "title": "Crea, Personaliza y Rastrea Códigos QR — Totalmente Gratis",
-            "subtitle": "QR Code Hub te permite generar códigos QR ilimitados con analíticas completas, diseño personalizado y fácil de compartir. Sin plan de pago, sin límites, 100% gratis."
+            "subtitle": "Genera códigos QR dinámicos ilimitados, descubre quién los escanea —país, ciudad, dispositivo e idioma— y etiqueta cada escaneo para Google Analytics. Sin planes de pago, sin límites, 100% gratis."
         },
         "features": {
             "title": "¿Por qué elegir QR Code Hub?",
@@ -141,24 +170,37 @@
                 "title": "⚡ Códigos QR Ilimitados",
                 "description": "Crea tantos códigos QR como necesites — totalmente gratis. Sin plan de pago, sin límites, solo uso ilimitado."
             },
+            "dynamic": {
+                "title": "🔁 Edítalos después de imprimir",
+                "description": "Todos los códigos son dinámicos: cambia su destino cuando quieras sin reimprimir ni un folleto ni un cartel."
+            },
             "personalization": {
                 "title": "🎨 Personalización",
                 "description": "Personaliza tus códigos QR con colores y tamaños para que coincidan con tu marca o estilo personal — todo incluido gratis."
             },
             "analytics": {
-                "title": "📊 Analíticas Completas",
-                "description": "Rastrea escaneos por tiempo, ubicación y dispositivo. Obtén información para medir el rendimiento, completamente gratis."
+                "title": "📊 Analíticas completas",
+                "description": "Consulta los escaneos en el tiempo y por hora del día, los visitantes únicos y el desglose por país, ciudad, dispositivo, sistema operativo, navegador e idioma."
+            },
+            "campaigns": {
+                "title": "🎯 Campañas y seguimiento UTM",
+                "description": "Agrupa los códigos por campaña y ubicación, y añade parámetros UTM automáticamente para que los escaneos offline aparezcan en Google Analytics."
+            },
+            "bulk": {
+                "title": "📄 Creación masiva",
+                "description": "Sube un archivo .txt o .csv con una URL por línea y crea todos tus códigos QR de una vez."
             }
         },
         "whyFree": {
             "title": "Por qué QR Code Hub es 100% Gratis",
-            "description": "QR Code Hub está diseñado para ser simple, rápido y gratis. Todos pueden crear, personalizar, rastrear y descargar códigos QR sin pagar un centavo.",
+            "description": "QR Code Hub está pensado para ser sencillo, rápido y gratuito. Cualquiera puede crear, personalizar, seguir y descargar códigos QR sin pagar nada.",
             "features": [
-                "Códigos QR estáticos y dinámicos ilimitados",
-                "Analíticas de escaneo completas con seguimiento de ubicación y dispositivo",
-                "Opciones de personalización de colores y tamaño",
-                "Descarga o compartir rápido de códigos QR",
-                "No se requiere registro para uso básico"
+                "Códigos QR dinámicos ilimitados que puedes editar después de imprimir",
+                "Analíticas de escaneo por ubicación, dispositivo, idioma y hora del día",
+                "Agrupación por campañas y etiquetado UTM automático para Google Analytics",
+                "Personalización de colores y tamaño",
+                "Creación masiva desde un archivo .txt o .csv",
+                "Descarga o comparte tus códigos QR al instante"
             ]
         },
         "faq": {
@@ -177,8 +219,16 @@
                     "answer": "¡Sí! Puedes establecer colores y tamaño para tus códigos QR para que coincidan con tu marca o preferencias de diseño — todo incluido gratis."
                 },
                 {
-                    "question": "¿Puedo rastrear los escaneos de códigos QR?",
-                    "answer": "Absolutamente. El panel de analíticas muestra escaneos por tiempo, ubicación y tipo de dispositivo, para que puedas medir el compromiso sin ningún costo."
+                    "question": "¿Puedo hacer seguimiento de los escaneos?",
+                    "answer": "Por supuesto. El panel de analíticas muestra los escaneos en el tiempo y por hora, los visitantes únicos, y dónde y con qué se escanearon: país, ciudad, dispositivo, sistema operativo, navegador e idioma."
+                },
+                {
+                    "question": "¿Puedo cambiar el destino de un código QR después de imprimirlo?",
+                    "answer": "Sí. Todos los códigos son dinámicos, así que puedes cambiar la URL de destino cuando quieras y el código impreso seguirá funcionando."
+                },
+                {
+                    "question": "¿Puedo ver los escaneos en Google Analytics?",
+                    "answer": "Sí. Activa los parámetros UTM en un código y cada escaneo llegará a tu web etiquetado con utm_source, utm_medium (la ubicación), utm_campaign y utm_content, así aparecerá como tráfico de campaña en Google Analytics y herramientas similares."
                 },
                 {
                     "question": "¿Los códigos QR caducan?",

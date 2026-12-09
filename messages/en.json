@@ -27,7 +27,7 @@
     },
     "dashboard": {
         "title": "Dashboard",
-        "searchPlaceholder": "Search by URL...",
+        "searchPlaceholder": "Search by URL or campaign...",
         "createNewQR": "Create New QR",
         "uploadFile": "Upload File",
         "noQRCodes": "No QR codes created yet.",
@@ -47,7 +47,9 @@
         "uploading": "Uploading...",
         "fileSkipped": "{count} line(s) skipped because they are not valid URLs.",
         "fileNoValidUrls": "The file has no valid URLs.",
-        "loadError": "Couldn't load your QR codes."
+        "loadError": "Couldn't load your QR codes.",
+        "campaignFilterLabel": "Filter by campaign",
+        "allCampaigns": "All campaigns"
     },
     "admin": {
         "title": "All Users",
@@ -104,7 +106,15 @@
         "download": "Download PNG",
         "createQR": "Create QR Code",
         "creating": "Creating...",
-        "lowContrast": "Low contrast between colors may make this code hard to scan."
+        "lowContrast": "Low contrast between colors may make this code hard to scan.",
+        "tracking": "Campaign tracking",
+        "campaign": "Campaign",
+        "campaignPlaceholder": "e.g. Summer sale 2026",
+        "placement": "Placement",
+        "placementPlaceholder": "e.g. poster, flyer, packaging",
+        "utmEnabled": "Add UTM parameters to the destination",
+        "utmHint": "Scans show up as campaign traffic in Google Analytics and other tools. Existing utm_ parameters in the URL are kept.",
+        "utmPreview": "Scans will open:"
     },
     "qrCard": {
         "shortcode": "Shortcode",
@@ -126,14 +136,33 @@
         "qrNotFound": "QR code not found",
         "totalScans": "Total scans",
         "lastScan": "Last scan",
-        "scansLabel": "Scans"
+        "scansLabel": "Scans",
+        "uniqueVisitors": "Unique visitors",
+        "topCountry": "Top country",
+        "scansOverTime": "Scans over time",
+        "scansByHour": "Scans by hour of day",
+        "scansByHourHint": "In each scanner's local time.",
+        "countries": "Countries",
+        "cities": "Cities",
+        "devices": "Devices",
+        "operatingSystems": "Operating systems",
+        "browsers": "Browsers",
+        "languages": "Languages",
+        "unknown": "Unknown",
+        "noDetailYet": "Location, device and language are recorded for new scans. Earlier scans only have a date.",
+        "device": {
+            "mobile": "Mobile",
+            "tablet": "Tablet",
+            "desktop": "Desktop",
+            "bot": "Bot / link preview"
+        }
     },
     "landing": {
         "title": "QR Code Hub – Free QR Code Generator with Analytics",
         "description": "Create, customize, and track QR codes for free with QR Code Hub. Unlimited QR codes, full analytics, personalization, and easy sharing — no paid plan required.",
         "hero": {
             "title": "Create, Personalize & Track QR Codes — Totally Free",
-            "subtitle": "QR Code Hub lets you generate unlimited QR codes with full analytics, custom personalization, and easy sharing. No paid plan, no limits, 100% free."
+            "subtitle": "Generate unlimited dynamic QR codes, see who scans them — country, city, device and language — and tag every scan for Google Analytics. No paid plan, no limits, 100% free."
         },
         "features": {
             "title": "Why Choose QR Code Hub?",
@@ -141,24 +170,37 @@
                 "title": "⚡ Unlimited QR Codes",
                 "description": "Create as many QR codes as you need — totally free. No paid plan, no limits, just unlimited usage."
             },
+            "dynamic": {
+                "title": "🔁 Edit After Printing",
+                "description": "Every code is dynamic: change where it points at any time, without reprinting a single flyer or poster."
+            },
             "personalization": {
                 "title": "🎨 Personalization",
                 "description": "Customize your QR codes with colors and sizes to match your brand or personal style — all included for free."
             },
             "analytics": {
                 "title": "📊 Full Analytics",
-                "description": "Track scans by time, location, and device. Get insights to measure performance, completely free."
+                "description": "See scans over time and by hour of day, unique visitors, and a breakdown by country, city, device, operating system, browser and language."
+            },
+            "campaigns": {
+                "title": "🎯 Campaigns & UTM Tracking",
+                "description": "Group codes by campaign and placement, and add UTM parameters automatically so offline scans show up in Google Analytics."
+            },
+            "bulk": {
+                "title": "📄 Bulk Creation",
+                "description": "Upload a .txt or .csv file with one URL per line and create all your QR codes at once."
             }
         },
         "whyFree": {
             "title": "Why QR Code Hub is 100% Free",
-            "description": "QRGen is designed to be simple, fast, and free. Everyone can create, personalize, track, and download QR codes without paying a cent.",
+            "description": "QR Code Hub is designed to be simple, fast, and free. Everyone can create, personalize, track, and download QR codes without paying a cent.",
             "features": [
-                "Unlimited static and dynamic QR codes",
-                "Full scan analytics with location & device tracking",
+                "Unlimited dynamic QR codes you can edit after printing",
+                "Scan analytics by location, device, language and time of day",
+                "Campaign grouping and automatic UTM tagging for Google Analytics",
                 "Personalization options for colors and size",
-                "Quick download or sharing of QR codes",
-                "No registration required for basic usage"
+                "Bulk creation from a .txt or .csv file",
+                "Quick download or sharing of QR codes"
             ]
         },
         "faq": {
@@ -178,7 +220,15 @@
                 },
                 {
                     "question": "Can I track QR code scans?",
-                    "answer": "Absolutely. The analytics dashboard shows scans by time, location, and device type, so you can measure engagement without any cost."
+                    "answer": "Absolutely. The analytics dashboard shows scans over time and by hour, unique visitors, and where and on what they were scanned: country, city, device, operating system, browser and language."
+                },
+                {
+                    "question": "Can I change where a QR code points after printing it?",
+                    "answer": "Yes. All codes are dynamic, so you can update the destination URL at any time and the printed code keeps working."
+                },
+                {
+                    "question": "Can I see QR scans in Google Analytics?",
+                    "answer": "Yes. Turn on UTM parameters for a code and every scan reaches your site tagged with utm_source, utm_medium (the placement), utm_campaign and utm_content, so it appears as campaign traffic in Google Analytics and similar tools."
                 },
                 {
                     "question": "Do QR codes expire?",

@@ -30,6 +30,7 @@ export default function DashboardPage() {
     const [loading, setLoading] = useState(true)
     const [uploading, setUploading] = useState(false)
     const [search, setSearch] = useState("")
+    const [campaignFilter, setCampaignFilter] = useState("")
     const [status, setStatus] = useState<Status>(null)
 
     const fetchQRCodes = useCallback(async () => {
@@ -56,14 +57,29 @@ export default function DashboardPage() {
         fetchQRCodes()
     }, [fetchQRCodes])
 
-    const query = search.trim().toLowerCase()
-    const filteredQrCodes = useMemo(
-        () => query
-            ? qrCodes.filter((qr) =>
-                qr.original_url.toLowerCase().includes(query) || qr.short_code.toLowerCase().includes(query))
-            : qrCodes,
-        [qrCodes, query]
+    const campaigns = useMemo(
+        () => [...new Set(qrCodes.map((qr) => qr.campaign?.trim()).filter((c): c is string => Boolean(c)))]
+            .sort((a, b) => a.localeCompare(b)),
+        [qrCodes]
     )
+
+    const query = search.trim().toLowerCase()
+    const filtering = Boolean(query || campaignFilter)
+    const filteredQrCodes = useMemo(
+        () => qrCodes.filter((qr) =>
+            (!campaignFilter || qr.campaign?.trim() === campaignFilter) &&
+            (!query ||
+                qr.original_url.toLowerCase().includes(query) ||
+                qr.short_code.toLowerCase().includes(query) ||
+                Boolean(qr.campaign?.toLowerCase().includes(query)) ||
+                Boolean(qr.placement?.toLowerCase().includes(query)))),
+        [qrCodes, query, campaignFilter]
+    )
+
+    const clearFilters = () => {
+        setSearch("")
+        setCampaignFilter("")
+    }
 
     const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
         const input = event.target
@@ -125,9 +141,23 @@ export default function DashboardPage() {
                         disabled={!hasCodes}
                         className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 disabled:bg-gray-100"
                     />
+                    {campaigns.length > 0 && (
+                        <>
+                            <label htmlFor="qr-campaign-filter" className="sr-only">{t('dashboard.campaignFilterLabel')}</label>
+                            <select
+                                id="qr-campaign-filter"
+                                value={campaignFilter}
+                                onChange={(e) => setCampaignFilter(e.target.value)}
+                                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                            >
+                                <option value="">{t('dashboard.allCampaigns')}</option>
+                                {campaigns.map((c) => <option key={c} value={c}>{c}</option>)}
+                            </select>
+                        </>
+                    )}
                     {!loading && hasCodes && (
                         <p className="text-xs text-gray-500" aria-live="polite">
-                            {query
+                            {filtering
                                 ? t('dashboard.searchResults', { count: filteredQrCodes.length, total: qrCodes.length })
                                 : t('dashboard.totalCount', { total: qrCodes.length })}
                         </p>
@@ -174,8 +204,8 @@ export default function DashboardPage() {
                 </div>
             ) : filteredQrCodes.length === 0 ? (
                 <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-gray-300 bg-white px-6 py-12 text-center">
-                    <p className="text-gray-600">{t('dashboard.noResults', { query: search.trim() })}</p>
-                    <button type="button" onClick={() => setSearch("")} className="text-sm text-blue-600 hover:underline">
+                    <p className="text-gray-600">{t('dashboard.noResults', { query: [search.trim(), campaignFilter].filter(Boolean).join(" · ") })}</p>
+                    <button type="button" onClick={clearFilters} className="text-sm text-blue-600 hover:underline">
                         {t('dashboard.clearSearch')}
                     </button>
                 </div>

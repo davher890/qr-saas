@@ -22,11 +22,12 @@
         "passwordPlaceholder": "Passwort",
         "submitButton": "Registrieren",
         "alreadyHaveAccount": "Haben Sie bereits ein Konto?",
-        "loginLink": "Anmelden"
+        "loginLink": "Anmelden",
+        "userNotFound": "Benutzer nicht gefunden"
     },
     "dashboard": {
         "title": "Dashboard",
-        "searchPlaceholder": "Nach URL suchen...",
+        "searchPlaceholder": "Nach URL oder Kampagne suchen...",
         "createNewQR": "Neuen QR erstellen",
         "uploadFile": "Datei hochladen",
         "noQRCodes": "Noch keine QR-Codes erstellt.",
@@ -46,7 +47,9 @@
         "uploading": "Wird hochgeladen...",
         "fileSkipped": "{count} Zeile(n) übersprungen, da sie keine gültigen URLs sind.",
         "fileNoValidUrls": "Die Datei enthält keine gültigen URLs.",
-        "loadError": "Ihre QR-Codes konnten nicht geladen werden."
+        "loadError": "Ihre QR-Codes konnten nicht geladen werden.",
+        "campaignFilterLabel": "Nach Kampagne filtern",
+        "allCampaigns": "Alle Kampagnen"
     },
     "admin": {
         "title": "Alle Benutzer",
@@ -103,7 +106,15 @@
         "download": "PNG herunterladen",
         "createQR": "QR-Code erstellen",
         "creating": "Wird erstellt...",
-        "lowContrast": "Geringer Farbkontrast kann das Scannen dieses Codes erschweren."
+        "lowContrast": "Geringer Farbkontrast kann das Scannen dieses Codes erschweren.",
+        "tracking": "Kampagnen-Tracking",
+        "campaign": "Kampagne",
+        "campaignPlaceholder": "z. B. Sommerschlussverkauf 2026",
+        "placement": "Platzierung",
+        "placementPlaceholder": "z. B. Plakat, Flyer, Verpackung",
+        "utmEnabled": "UTM-Parameter an das Ziel anhängen",
+        "utmHint": "Scans erscheinen als Kampagnen-Traffic in Google Analytics und anderen Tools. Vorhandene utm_-Parameter in der URL bleiben erhalten.",
+        "utmPreview": "Beim Scannen wird geöffnet:"
     },
     "qrCard": {
         "shortcode": "Kurzcode",
@@ -125,14 +136,33 @@
         "qrNotFound": "QR-Code nicht gefunden",
         "totalScans": "Scans gesamt",
         "lastScan": "Letzter Scan",
-        "scansLabel": "Scans"
+        "scansLabel": "Scans",
+        "uniqueVisitors": "Eindeutige Besucher",
+        "topCountry": "Top-Land",
+        "scansOverTime": "Scans im Zeitverlauf",
+        "scansByHour": "Scans nach Tageszeit",
+        "scansByHourHint": "In der Ortszeit der scannenden Person.",
+        "countries": "Länder",
+        "cities": "Städte",
+        "devices": "Geräte",
+        "operatingSystems": "Betriebssysteme",
+        "browsers": "Browser",
+        "languages": "Sprachen",
+        "unknown": "Unbekannt",
+        "noDetailYet": "Ort, Gerät und Sprache werden für neue Scans erfasst. Frühere Scans haben nur ein Datum.",
+        "device": {
+            "mobile": "Mobil",
+            "tablet": "Tablet",
+            "desktop": "Desktop",
+            "bot": "Bot / Linkvorschau"
+        }
     },
     "landing": {
         "title": "QR Code Hub – Kostenloser QR-Code-Generator mit Analytik",
         "description": "Erstellen, anpassen und verfolgen Sie QR-Codes kostenlos mit QR Code Hub. Unbegrenzte QR-Codes, vollständige Analytik, Personalisierung und einfaches Teilen — kein kostenpflichtiger Plan erforderlich.",
         "hero": {
             "title": "Erstellen, Personalisieren und Verfolgen Sie QR-Codes — Völlig Kostenlos",
-            "subtitle": "QR Code Hub ermöglicht es Ihnen, unbegrenzte QR-Codes mit vollständiger Analytik, individueller Personalisierung und einfachem Teilen zu generieren. Kein kostenpflichtiger Plan, keine Grenzen, 100% kostenlos."
+            "subtitle": "Erstelle unbegrenzt dynamische QR-Codes, sieh, wer sie scannt — Land, Stadt, Gerät und Sprache — und markiere jeden Scan für Google Analytics. Kein Bezahlplan, keine Limits, 100 % kostenlos."
         },
         "features": {
             "title": "Warum QR Code Hub wählen?",
@@ -140,24 +170,37 @@
                 "title": "⚡ Unbegrenzte QR-Codes",
                 "description": "Erstellen Sie so viele QR-Codes, wie Sie benötigen — völlig kostenlos. Kein kostenpflichtiger Plan, keine Grenzen, nur unbegrenzte Nutzung."
             },
+            "dynamic": {
+                "title": "🔁 Nach dem Druck änderbar",
+                "description": "Alle Codes sind dynamisch: Ändere das Ziel jederzeit, ohne einen einzigen Flyer oder ein Plakat neu zu drucken."
+            },
             "personalization": {
                 "title": "🎨 Personalisierung",
                 "description": "Passen Sie Ihre QR-Codes mit Farben und Größen an Ihre Marke oder Ihren persönlichen Stil an — alles kostenlos enthalten."
             },
             "analytics": {
-                "title": "📊 Vollständige Analytik",
-                "description": "Verfolgen Sie Scans nach Zeit, Standort und Gerät. Erhalten Sie Einblicke, um die Leistung zu messen, völlig kostenlos."
+                "title": "📊 Umfassende Statistiken",
+                "description": "Sieh Scans im Zeitverlauf und nach Tageszeit, eindeutige Besucher und eine Aufschlüsselung nach Land, Stadt, Gerät, Betriebssystem, Browser und Sprache."
+            },
+            "campaigns": {
+                "title": "🎯 Kampagnen & UTM-Tracking",
+                "description": "Gruppiere Codes nach Kampagne und Platzierung und hänge automatisch UTM-Parameter an, damit Offline-Scans in Google Analytics erscheinen."
+            },
+            "bulk": {
+                "title": "📄 Massenerstellung",
+                "description": "Lade eine .txt- oder .csv-Datei mit einer URL pro Zeile hoch und erstelle alle QR-Codes auf einmal."
             }
         },
         "whyFree": {
             "title": "Warum QR Code Hub 100% Kostenlos ist",
-            "description": "QR Code Hub ist darauf ausgelegt, einfach, schnell und kostenlos zu sein. Jeder kann QR-Codes erstellen, personalisieren, verfolgen und herunterladen, ohne einen Cent zu zahlen.",
+            "description": "QR Code Hub ist einfach, schnell und kostenlos. Jeder kann QR-Codes erstellen, anpassen, auswerten und herunterladen, ohne einen Cent zu zahlen.",
             "features": [
-                "Unbegrenzte statische und dynamische QR-Codes",
-                "Vollständige Scan-Analytik mit Standort- und Geräteverfolgung",
-                "Personalisierungsoptionen für Farben und Größe",
-                "Schnelles Herunterladen oder Teilen von QR-Codes",
-                "Keine Registrierung für grundlegende Nutzung erforderlich"
+                "Unbegrenzt dynamische QR-Codes, auch nach dem Druck änderbar",
+                "Scan-Statistiken nach Ort, Gerät, Sprache und Tageszeit",
+                "Kampagnen-Gruppierung und automatisches UTM-Tagging für Google Analytics",
+                "Anpassung von Farben und Größe",
+                "Massenerstellung aus einer .txt- oder .csv-Datei",
+                "Schneller Download oder Teilen der QR-Codes"
             ]
         },
         "faq": {
@@ -177,7 +220,15 @@
                 },
                 {
                     "question": "Kann ich QR-Code-Scans verfolgen?",
-                    "answer": "Absolut. Das Analytik-Dashboard zeigt Scans nach Zeit, Standort und Gerätetyp an, sodass Sie das Engagement ohne Kosten messen können."
+                    "answer": "Ja. Das Dashboard zeigt Scans im Zeitverlauf und nach Stunde, eindeutige Besucher sowie wo und womit gescannt wurde: Land, Stadt, Gerät, Betriebssystem, Browser und Sprache."
+                },
+                {
+                    "question": "Kann ich das Ziel eines QR-Codes nach dem Druck ändern?",
+                    "answer": "Ja. Alle Codes sind dynamisch, du kannst die Ziel-URL jederzeit ändern und der gedruckte Code funktioniert weiter."
+                },
+                {
+                    "question": "Kann ich die Scans in Google Analytics sehen?",
+                    "answer": "Ja. Aktiviere UTM-Parameter für einen Code: Jeder Scan erreicht deine Website mit utm_source, utm_medium (die Platzierung), utm_campaign und utm_content und erscheint als Kampagnen-Traffic in Google Analytics und ähnlichen Tools."
                 },
                 {
                     "question": "Laufen QR-Codes ab?",
