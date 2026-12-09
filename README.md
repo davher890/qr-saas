@@ -39,8 +39,26 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy on Cloudflare Workers
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app runs on Cloudflare Workers through the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare). Config lives in `wrangler.jsonc` and `open-next.config.ts`. Prerendered pages are served read-only from static assets (the app uses no ISR), so no R2, KV or D1 bindings are needed.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Environment variables
+
+| Variable | When it's needed | Where to set it |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Build time (inlined into the bundle) | Build environment: `.env` locally, or Workers Builds → *Build variables and secrets* |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Build time | Same as above |
+| `NEXT_PUBLIC_APP_HOSTNAME` | Build time; the base URL encoded in QR codes, e.g. `https://qr.example.com` | Same as above |
+| `SUPABASE_SERVICE_ROLE_KEY` | Runtime (admin API routes) | `npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY` |
+
+For local Workers runs, copy `.dev.vars.example` to `.dev.vars`.
+
+### Commands
+
+```bash
+npm run preview   # build and run the Worker locally (http://localhost:8787)
+npm run deploy    # build and deploy to Cloudflare
+```
+
+`npm run deploy` needs `npx wrangler login` first (or `CLOUDFLARE_API_TOKEN` in CI). To deploy on every push instead, connect the repository in the Cloudflare dashboard (Workers & Pages → Create → Import a repository) with build command `npx opennextjs-cloudflare build` and deploy command `npx opennextjs-cloudflare deploy`.

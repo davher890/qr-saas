@@ -6,6 +6,6 @@ export default createMiddleware(routing);
 export const config = {
     // Match only internationalized pathnames
     // Exclude API routes and static files
-    matcher: ['/((?!api|_next|_vercel|.*\\..*).*)']
+    matcher: ['/((?!api|_next|.*\\..*).*)']
 };
 
