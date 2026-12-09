@@ -162,34 +162,39 @@
         "description": "Erstellen, anpassen und verfolgen Sie QR-Codes kostenlos mit QR Code Hub. Unbegrenzte QR-Codes, vollständige Analytik, Personalisierung und einfaches Teilen — kein kostenpflichtiger Plan erforderlich.",
         "hero": {
             "title": "Erstellen, Personalisieren und Verfolgen Sie QR-Codes — Völlig Kostenlos",
-            "subtitle": "Erstelle unbegrenzt dynamische QR-Codes, sieh, wer sie scannt — Land, Stadt, Gerät und Sprache — und markiere jeden Scan für Google Analytics. Kein Bezahlplan, keine Limits, 100 % kostenlos."
+            "subtitle": "Erstelle unbegrenzt dynamische QR-Codes, sieh, wer sie scannt — Land, Stadt, Gerät und Sprache — und markiere jeden Scan für Google Analytics. Kein Bezahlplan, keine Limits, 100 % kostenlos.",
+            "eyebrow": "Dynamische QR-Codes · Scan-Statistiken · UTM",
+            "secondaryCta": "So funktioniert's",
+            "liveLabel": "Live-Scans (Beispiel)",
+            "scanMe": "Scann mich — er ist echt"
         },
         "features": {
             "title": "Warum QR Code Hub wählen?",
             "unlimited": {
-                "title": "⚡ Unbegrenzte QR-Codes",
+                "title": "Unbegrenzte QR-Codes",
                 "description": "Erstellen Sie so viele QR-Codes, wie Sie benötigen — völlig kostenlos. Kein kostenpflichtiger Plan, keine Grenzen, nur unbegrenzte Nutzung."
             },
             "dynamic": {
-                "title": "🔁 Nach dem Druck änderbar",
+                "title": "Nach dem Druck änderbar",
                 "description": "Alle Codes sind dynamisch: Ändere das Ziel jederzeit, ohne einen einzigen Flyer oder ein Plakat neu zu drucken."
             },
             "personalization": {
-                "title": "🎨 Personalisierung",
+                "title": "Personalisierung",
                 "description": "Passen Sie Ihre QR-Codes mit Farben und Größen an Ihre Marke oder Ihren persönlichen Stil an — alles kostenlos enthalten."
             },
             "analytics": {
-                "title": "📊 Umfassende Statistiken",
+                "title": "Umfassende Statistiken",
                 "description": "Sieh Scans im Zeitverlauf und nach Tageszeit, eindeutige Besucher und eine Aufschlüsselung nach Land, Stadt, Gerät, Betriebssystem, Browser und Sprache."
             },
             "campaigns": {
-                "title": "🎯 Kampagnen & UTM-Tracking",
+                "title": "Kampagnen & UTM-Tracking",
                 "description": "Gruppiere Codes nach Kampagne und Platzierung und hänge automatisch UTM-Parameter an, damit Offline-Scans in Google Analytics erscheinen."
             },
             "bulk": {
-                "title": "📄 Massenerstellung",
+                "title": "Massenerstellung",
                 "description": "Lade eine .txt- oder .csv-Datei mit einer URL pro Zeile hoch und erstelle alle QR-Codes auf einmal."
-            }
+            },
+            "kicker": "Sechs Dinge, alle kostenlos"
         },
         "whyFree": {
             "title": "Warum QR Code Hub 100% Kostenlos ist",
@@ -238,6 +243,42 @@
         },
         "footer": {
             "copyright": "© {year} QR Code Hub. Alle Rechte vorbehalten."
+        },
+        "ticker": [
+            "Plakate",
+            "Flyer",
+            "Speisekarten",
+            "Verpackungen",
+            "Werbetafeln",
+            "Visitenkarten",
+            "Magazine",
+            "Schaufenster",
+            "Events",
+            "Bildschirme"
+        ],
+        "how": {
+            "title": "Drei Schritte, null Neudrucke",
+            "steps": [
+                {
+                    "title": "Erstellen",
+                    "description": "Link einfügen, Farben und Größe wählen. Dein Code ist in Sekunden fertig."
+                },
+                {
+                    "title": "Überall drucken",
+                    "description": "Auf Plakaten, Speisekarten, Verpackungen oder Bildschirmen. Ändere das Ziel später ohne Neudruck."
+                },
+                {
+                    "title": "Jeden Scan messen",
+                    "description": "Sieh, wo, wann und womit gescannt wurde, und sende es mit UTM-Tags an Google Analytics."
+                }
+            ]
+        },
+        "cta": {
+            "title": "Erstelle deinen ersten Code in einer Minute",
+            "subtitle": "Kostenlos, unbegrenzt und nach dem Druck änderbar. Keine Kreditkarte nötig."
+        },
+        "login": {
+            "close": "Schließen"
         }
     },
     "consent": {
