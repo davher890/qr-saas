@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { INDEXED_LOCALES, getSiteUrl, languageAlternates } from '@/lib/site';
@@ -8,16 +7,7 @@ import { notFound } from 'next/navigation';
 import "../globals.css";
 import { GoogleTagManagerNoScript, GoogleTagManagerScript, hasGoogleTagManager } from '@/components/GoogleTagManager';
 import ConsentBanner from "@/components/ConsentBanner";
-
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
-});
+import { archivo, martianMono } from "@/lib/fonts";
 
 const OG_LOCALES: Record<string, string> = { en: "en_US", es: "es_ES", fr: "fr_FR", de: "de_DE" };
 
@@ -75,10 +65,8 @@ export default async function RootLayout({
     const messages = await getMessages();
 
     return (
-        <html lang={locale}>
-            <body
-                className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-            >
+        <html lang={locale} className={`${archivo.variable} ${martianMono.variable}`}>
+            <body className="antialiased">
                 <GoogleTagManagerNoScript />
                 <NextIntlClientProvider messages={messages}>
                     {children}

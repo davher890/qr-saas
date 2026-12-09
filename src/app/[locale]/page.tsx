@@ -1,16 +1,14 @@
 "use client"
 
 import { useEffect, useRef, useState, type CSSProperties } from "react"
-import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { QRCodeSVG } from "qrcode.react"
-import { supabase } from "@/lib/supabaseClient"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
 import { Link } from "@/i18n/routing"
 import { getSiteUrl } from "@/lib/site"
-import { track } from "@/lib/analytics"
 import { CookieSettingsButton } from "@/components/ConsentBanner"
-import { archivo, martianMono } from "./landingFonts"
+import LoginForm from "@/components/LoginForm"
+import LogoMark from "@/components/LogoMark"
 import "./landing.css"
 
 const FEATURES = ["dynamic", "analytics", "campaigns", "unlimited", "personalization", "bulk"] as const
@@ -27,30 +25,9 @@ const DEMO_SCANS = [
 /** Staggered page-load order for .reveal elements. */
 const order = (i: number) => ({ "--i": i } as CSSProperties)
 
-function LogoMark() {
-    // Three finder squares: the part of a QR code everyone recognises
-    return (
-        <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden="true">
-            <rect x="1" y="1" width="9" height="9" fill="none" stroke="currentColor" strokeWidth="2.2" />
-            <rect x="4" y="4" width="3" height="3" fill="var(--pink)" />
-            <rect x="14" y="1" width="9" height="9" fill="none" stroke="currentColor" strokeWidth="2.2" />
-            <rect x="17" y="4" width="3" height="3" fill="currentColor" />
-            <rect x="1" y="14" width="9" height="9" fill="none" stroke="currentColor" strokeWidth="2.2" />
-            <rect x="4" y="17" width="3" height="3" fill="currentColor" />
-            <rect x="14" y="14" width="4" height="4" fill="currentColor" />
-            <rect x="19" y="19" width="4" height="4" fill="var(--pink)" />
-        </svg>
-    )
-}
-
 function LoginPanel({ onClose }: { onClose: () => void }) {
     const t = useTranslations()
-    const router = useRouter()
-    const [email, setEmail] = useState("")
-    const [password, setPassword] = useState("")
-    const [error, setError] = useState<string | null>(null)
-    const [busy, setBusy] = useState(false)
-    const panelRef = useRef<HTMLFormElement>(null)
+    const panelRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose()
@@ -66,71 +43,17 @@ function LoginPanel({ onClose }: { onClose: () => void }) {
         }
     }, [onClose])
 
-    const handleLogin = async (e: React.FormEvent) => {
-        e.preventDefault()
-        setBusy(true)
-        setError(null)
-        const { error } = await supabase.auth.signInWithPassword({ email, password })
-        if (error) {
-            setBusy(false)
-            setError(error.message)
-            return
-        }
-        track({ event: "login", method: "email" })
-        router.push("/dashboard")
-    }
-
-    const field = "w-full border-2 border-[var(--ink)] bg-[var(--paper)] px-3 py-2.5 text-base outline-none placeholder:text-[var(--ink-soft)]"
-
     return (
-        <div className="absolute right-4 top-[calc(100%+14px)] z-50 w-[min(22rem,calc(100vw-2rem))] sm:right-6">
-        <form
-            ref={panelRef}
-            onSubmit={handleLogin}
-            aria-label={t("common.login")}
-            className="crop border-2 border-[var(--ink)] bg-[var(--paper)] p-5 shadow-[8px_8px_0_var(--ink)]"
-        >
-            <div className="mb-4 flex items-center justify-between">
-                <p className="display text-xl">{t("common.login")}</p>
-                <button type="button" onClick={onClose} className="mono text-xs uppercase underline-offset-2 hover:underline">
-                    {t("landing.login.close")}
-                </button>
+        <div ref={panelRef} className="absolute right-4 top-[calc(100%+14px)] z-50 w-[min(22rem,calc(100vw-2rem))] sm:right-6">
+            <div className="crop border-2 border-[var(--ink)] bg-[var(--paper)] p-5 shadow-[8px_8px_0_var(--ink)]">
+                <div className="mb-4 flex items-center justify-between">
+                    <p className="display text-xl">{t("common.login")}</p>
+                    <button type="button" onClick={onClose} className="mono text-xs uppercase underline-offset-2 hover:underline">
+                        {t("landing.login.close")}
+                    </button>
+                </div>
+                <LoginForm autoFocus />
             </div>
-            <label htmlFor="login-email" className="mono mb-1 block text-[0.7rem] uppercase">{t("common.email")}</label>
-            <input
-                id="login-email"
-                type="email"
-                autoComplete="email"
-                required
-                autoFocus
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className={`${field} mb-3`}
-            />
-            <label htmlFor="login-password" className="mono mb-1 block text-[0.7rem] uppercase">{t("common.password")}</label>
-            <input
-                id="login-password"
-                type="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className={field}
-            />
-            {error && (
-                <p role="alert" className="mono mt-3 border-l-4 border-[var(--pink)] bg-[var(--paper-deep)] px-3 py-2 text-xs">
-                    {error}
-                </p>
-            )}
-            <button type="submit" disabled={busy} className="btn btn-ink mt-5 w-full disabled:opacity-60">
-                {busy ? t("common.loading") : t("common.login")}
-            </button>
-            <p className="mt-4 text-center text-sm">
-                <Link href="/signup" className="font-semibold underline decoration-[var(--pink)] decoration-2 underline-offset-4">
-                    {t("common.signup")}
-                </Link>
-            </p>
-        </form>
         </div>
     )
 }
@@ -167,7 +90,7 @@ export default function LandingPage() {
     ]
 
     return (
-        <div className={`landing ${archivo.variable} ${martianMono.variable}`}>
+        <div className="landing">
             <script
                 type="application/ld+json"
                 // Escape "<" so translated text can't close the script tag

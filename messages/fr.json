@@ -23,7 +23,8 @@
         "submitButton": "S'inscrire",
         "alreadyHaveAccount": "Vous avez déjà un compte?",
         "loginLink": "Se connecter",
-        "userNotFound": "Utilisateur introuvable"
+        "userNotFound": "Utilisateur introuvable",
+        "kicker": "Gratuit · Illimité · Sans carte"
     },
     "dashboard": {
         "title": "Tableau de bord",
@@ -32,7 +33,7 @@
         "uploadFile": "Télécharger un fichier",
         "noQRCodes": "Aucun code QR créé pour le moment.",
         "fileEmpty": "Le fichier est vide",
-        "fileSuccess": "✅ {count} nouveaux codes QR créés à partir du fichier",
+        "fileSuccess": "{count} nouveaux codes QR créés à partir du fichier",
         "logout": "Se déconnecter",
         "myAccount": "Mon compte",
         "admin": "Admin",
@@ -49,7 +50,8 @@
         "fileNoValidUrls": "Le fichier ne contient aucune URL valide.",
         "loadError": "Impossible de charger vos codes QR.",
         "campaignFilterLabel": "Filtrer par campagne",
-        "allCampaigns": "Toutes les campagnes"
+        "allCampaigns": "Toutes les campagnes",
+        "heading": "Vos codes QR"
     },
     "admin": {
         "title": "Tous les utilisateurs",
@@ -287,5 +289,10 @@
         "accept": "Accepter",
         "reject": "Refuser",
         "settings": "Paramètres des cookies"
+    },
+    "login": {
+        "title": "Bon retour",
+        "kicker": "Vos codes continuent de fonctionner",
+        "noAccount": "Pas encore de compte ?"
     }
 }

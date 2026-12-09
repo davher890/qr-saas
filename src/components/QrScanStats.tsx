@@ -20,6 +20,19 @@ export interface QRScan {
 }
 
 const DAY = 24 * 60 * 60 * 1000
+
+// Chart colours from the house palette (recharts needs literal values for SVG attributes)
+const INK = "#171512"
+const INK_SOFT = "#4a463f"
+const BLUE = "#0b6bd3"
+const PINK = "#ff3fa4"
+const RULE = "#d6ccb9"
+const TICK = { fontSize: 11, fill: INK_SOFT, fontFamily: "var(--font-martian), monospace" }
+const TOOLTIP = {
+    contentStyle: { background: "#f3eee4", border: `2px solid ${INK}`, borderRadius: 0, boxShadow: `4px 4px 0 ${INK}`, fontFamily: "var(--font-martian), monospace", fontSize: 12 },
+    labelStyle: { color: INK, fontWeight: 700 },
+    itemStyle: { color: INK },
+}
 const DEVICE_TYPES = ["mobile", "tablet", "desktop", "bot"] as const
 
 function dayKey(d: Date) {
@@ -65,18 +78,18 @@ function Breakdown({ title, rows, total, label }: {
     const format = useFormatter()
     return (
         <div>
-            <h3 className="mb-2 text-sm font-semibold text-gray-900">{title}</h3>
-            <ul className="flex flex-col gap-1.5 text-sm">
+            <h3 className="label">{title}</h3>
+            <ul className="flex flex-col gap-1 text-sm">
                 {rows.slice(0, 6).map(([key, count]) => (
-                    <li key={key || "unknown"} className="relative overflow-hidden rounded-md bg-gray-50 px-2 py-1">
+                    <li key={key || "unknown"} className="relative overflow-hidden border-[1.5px] border-ink px-2 py-1">
                         <span
-                            className="absolute inset-y-0 left-0 bg-blue-100"
+                            className="absolute inset-y-0 left-0 bg-[color-mix(in_srgb,var(--pink)_32%,transparent)]"
                             style={{ width: `${(count / total) * 100}%` }}
                             aria-hidden="true"
                         />
-                        <span className="relative flex justify-between gap-2">
-                            <span className="truncate text-gray-800">{label(key)}</span>
-                            <span className="shrink-0 tabular-nums text-gray-600">
+                        <span className="relative flex items-center justify-between gap-2">
+                            <span className="truncate font-semibold">{label(key)}</span>
+                            <span className="mono shrink-0 text-xs tabular-nums">
                                 {format.number(count)} · {format.number(count / total, { style: "percent" })}
                             </span>
                         </span>
@@ -179,59 +192,60 @@ export default function QrScanStats({ scans }: { scans: QRScan[] }) {
     const scansLabel = t('qrDetailPage.scansLabel')
 
     const stat = (label: string, value: React.ReactNode) => (
-        <div className="min-w-0 rounded-lg bg-gray-50 p-4">
-            <p className="text-xs uppercase tracking-wide text-gray-500">{label}</p>
-            <p className="mt-1 break-words text-2xl font-semibold text-gray-900">{value}</p>
+        <div className="min-w-0 border-[1.5px] border-ink p-4">
+            <p className="label">{label}</p>
+            <p className="display mt-2 break-words text-3xl">{value}</p>
         </div>
     )
 
     return (
-        <div className="w-full rounded-xl border border-gray-200 bg-white p-6 shadow-sm md:w-2/3">
-            <h2 className="mb-4 text-xl font-semibold text-gray-900">{t('qrDetailPage.scanAnalytics')}</h2>
+        <div className="sheet w-full min-w-0 p-5 sm:p-6">
+            <h2 className="display misreg-blue mb-5 text-2xl uppercase sm:text-3xl">{t('qrDetailPage.scanAnalytics')}</h2>
 
             <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {stat(t('qrDetailPage.totalScans'), format.number(scans.length))}
                 {stat(t('qrDetailPage.uniqueVisitors'), format.number(uniqueVisitors))}
-                {stat(t('qrDetailPage.topCountry'), <span className="text-lg">{topCountry ? countryLabel(topCountry) : "—"}</span>)}
+                {stat(t('qrDetailPage.topCountry'), <span className="text-lg [font-stretch:100%]">{topCountry ? countryLabel(topCountry) : "—"}</span>)}
                 {stat(
                     t('qrDetailPage.lastScan'),
-                    <span className="text-lg">{lastScan ? format.relativeTime(new Date(lastScan.scanned_at), new Date()) : "—"}</span>
+                    <span className="text-lg [font-stretch:100%]">{lastScan ? format.relativeTime(new Date(lastScan.scanned_at), new Date()) : "—"}</span>
                 )}
             </div>
 
             {scans.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-gray-300 p-8 text-center text-gray-500">
+                <p className="border-2 border-dashed border-ink p-8 text-center text-ink-soft">
                     {t('qrDetailPage.noScans')}
                 </p>
             ) : (
                 <>
-                    <h3 className="mb-2 text-sm font-semibold text-gray-900">{t('qrDetailPage.scansOverTime')}</h3>
+                    <h3 className="label">{t('qrDetailPage.scansOverTime')}</h3>
                     <ResponsiveContainer width="100%" height={240}>
                         <AreaChart data={chartData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="scanFill" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#2563eb" stopOpacity={0.25} />
-                                    <stop offset="100%" stopColor="#2563eb" stopOpacity={0} />
+                                    <stop offset="0%" stopColor={PINK} stopOpacity={0.45} />
+                                    <stop offset="100%" stopColor={PINK} stopOpacity={0.05} />
                                 </linearGradient>
                             </defs>
-                            <CartesianGrid stroke="#e5e7eb" vertical={false} />
+                            <CartesianGrid stroke={RULE} strokeDasharray="3 3" vertical={false} />
                             <XAxis
                                 dataKey="date"
                                 tickFormatter={formatDay}
-                                tick={{ fontSize: 12, fill: "#6b7280" }}
+                                tick={TICK}
                                 tickLine={false}
-                                axisLine={{ stroke: "#e5e7eb" }}
+                                axisLine={{ stroke: INK, strokeWidth: 1.5 }}
                                 minTickGap={24}
                             />
-                            <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "#6b7280" }} tickLine={false} axisLine={false} />
+                            <YAxis allowDecimals={false} tick={TICK} tickLine={false} axisLine={false} />
                             <Tooltip
+                                {...TOOLTIP}
                                 labelFormatter={(value) => formatDay(Number(value))}
                                 formatter={(value) => [value, scansLabel]}
                             />
                             <Area
                                 type="monotone"
                                 dataKey="count"
-                                stroke="#2563eb"
+                                stroke={INK}
                                 strokeWidth={2}
                                 fill="url(#scanFill)"
                                 dot={chartData.length === 1}
@@ -239,26 +253,27 @@ export default function QrScanStats({ scans }: { scans: QRScan[] }) {
                         </AreaChart>
                     </ResponsiveContainer>
 
-                    <h3 className="mb-1 mt-6 text-sm font-semibold text-gray-900">{t('qrDetailPage.scansByHour')}</h3>
-                    <p className="mb-2 text-xs text-gray-500">{t('qrDetailPage.scansByHourHint')}</p>
+                    <h3 className="label mt-7">{t('qrDetailPage.scansByHour')}</h3>
+                    <p className="mb-2 text-xs text-ink-soft">{t('qrDetailPage.scansByHourHint')}</p>
                     <ResponsiveContainer width="100%" height={160}>
                         <BarChart data={hourData} margin={{ top: 4, right: 8, left: -16, bottom: 0 }}>
-                            <CartesianGrid stroke="#e5e7eb" vertical={false} />
+                            <CartesianGrid stroke={RULE} strokeDasharray="3 3" vertical={false} />
                             <XAxis
                                 dataKey="hour"
                                 tickFormatter={formatHour}
-                                tick={{ fontSize: 11, fill: "#6b7280" }}
+                                tick={TICK}
                                 tickLine={false}
-                                axisLine={{ stroke: "#e5e7eb" }}
+                                axisLine={{ stroke: INK, strokeWidth: 1.5 }}
                                 interval={2}
                             />
-                            <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "#6b7280" }} tickLine={false} axisLine={false} />
+                            <YAxis allowDecimals={false} tick={TICK} tickLine={false} axisLine={false} />
                             <Tooltip
-                                cursor={{ fill: "#eff6ff" }}
+                                cursor={{ fill: "#e9e1d2" }}
+                                {...TOOLTIP}
                                 labelFormatter={(value) => formatHour(Number(value))}
                                 formatter={(value) => [value, scansLabel]}
                             />
-                            <Bar dataKey="count" fill="#2563eb" radius={[3, 3, 0, 0]} />
+                            <Bar dataKey="count" fill={BLUE} />
                         </BarChart>
                     </ResponsiveContainer>
 
@@ -272,11 +287,11 @@ export default function QrScanStats({ scans }: { scans: QRScan[] }) {
                             <Breakdown title={t('qrDetailPage.languages')} rows={breakdowns.languages} total={scans.length} label={languageLabel} />
                         </div>
                     ) : (
-                        <p className="mt-6 rounded-lg bg-gray-50 p-4 text-sm text-gray-600">{t('qrDetailPage.noDetailYet')}</p>
+                        <p className="mt-6 border-[1.5px] border-dashed border-ink p-4 text-sm text-ink-soft">{t('qrDetailPage.noDetailYet')}</p>
                     )}
 
-                    <h3 className="mb-2 mt-6 text-sm font-semibold text-gray-900">{t('qrDetailPage.recentScans')}</h3>
-                    <ul className="divide-y divide-gray-100 text-sm">
+                    <h3 className="label mt-7">{t('qrDetailPage.recentScans')}</h3>
+                    <ul className="divide-y divide-dashed divide-ink-soft border-y-[1.5px] border-ink text-sm">
                         {sorted.slice(-5).reverse().map((scan, index) => {
                             const place = scan.country
                                 ? `${flag(scan.country)} ${[scan.city, regionName(scan.country)].filter(Boolean).join(", ")}`
@@ -284,13 +299,13 @@ export default function QrScanStats({ scans }: { scans: QRScan[] }) {
                             const device = [scan.os, scan.browser].filter(Boolean).join(" · ") || null
                             const detail = [place, device].filter(Boolean).join(" — ")
                             return (
-                                <li key={index} className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 py-2">
-                                    <span className="text-gray-800">
+                                <li key={index} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5 py-2">
+                                    <span className="font-semibold">
                                         {format.dateTime(new Date(scan.scanned_at), { dateStyle: "medium", timeStyle: "short" })}
                                     </span>
                                     {detail
-                                        ? <span className="text-xs text-gray-500">{detail}</span>
-                                        : <span className="font-mono text-xs text-gray-500">{scan.ip_address}</span>}
+                                        ? <span className="mono text-xs text-ink-soft">{detail}</span>
+                                        : <span className="mono text-xs text-ink-soft">{scan.ip_address}</span>}
                                 </li>
                             )
                         })}

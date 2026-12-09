@@ -23,7 +23,8 @@
         "submitButton": "Sign Up",
         "alreadyHaveAccount": "Already have an account?",
         "loginLink": "Log In",
-        "userNotFound": "User not found"
+        "userNotFound": "User not found",
+        "kicker": "Free · Unlimited · No card"
     },
     "dashboard": {
         "title": "Dashboard",
@@ -32,7 +33,7 @@
         "uploadFile": "Upload File",
         "noQRCodes": "No QR codes created yet.",
         "fileEmpty": "File is empty",
-        "fileSuccess": "✅ Created {count} new QR codes from file",
+        "fileSuccess": "Created {count} new QR codes from file",
         "logout": "Log Out",
         "myAccount": "My Account",
         "admin": "Admin",
@@ -49,7 +50,8 @@
         "fileNoValidUrls": "The file has no valid URLs.",
         "loadError": "Couldn't load your QR codes.",
         "campaignFilterLabel": "Filter by campaign",
-        "allCampaigns": "All campaigns"
+        "allCampaigns": "All campaigns",
+        "heading": "Your QR codes"
     },
     "admin": {
         "title": "All Users",
@@ -287,5 +289,10 @@
         "accept": "Accept",
         "reject": "Reject",
         "settings": "Cookie settings"
+    },
+    "login": {
+        "title": "Welcome back",
+        "kicker": "Your codes are still working",
+        "noAccount": "No account yet?"
     }
 }

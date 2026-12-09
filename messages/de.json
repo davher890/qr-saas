@@ -23,7 +23,8 @@
         "submitButton": "Registrieren",
         "alreadyHaveAccount": "Haben Sie bereits ein Konto?",
         "loginLink": "Anmelden",
-        "userNotFound": "Benutzer nicht gefunden"
+        "userNotFound": "Benutzer nicht gefunden",
+        "kicker": "Kostenlos · Unbegrenzt · Ohne Karte"
     },
     "dashboard": {
         "title": "Dashboard",
@@ -32,7 +33,7 @@
         "uploadFile": "Datei hochladen",
         "noQRCodes": "Noch keine QR-Codes erstellt.",
         "fileEmpty": "Die Datei ist leer",
-        "fileSuccess": "✅ {count} neue QR-Codes aus der Datei erstellt",
+        "fileSuccess": "{count} neue QR-Codes aus der Datei erstellt",
         "logout": "Abmelden",
         "myAccount": "Mein Konto",
         "admin": "Admin",
@@ -49,7 +50,8 @@
         "fileNoValidUrls": "Die Datei enthält keine gültigen URLs.",
         "loadError": "Ihre QR-Codes konnten nicht geladen werden.",
         "campaignFilterLabel": "Nach Kampagne filtern",
-        "allCampaigns": "Alle Kampagnen"
+        "allCampaigns": "Alle Kampagnen",
+        "heading": "Deine QR-Codes"
     },
     "admin": {
         "title": "Alle Benutzer",
@@ -287,5 +289,10 @@
         "accept": "Akzeptieren",
         "reject": "Ablehnen",
         "settings": "Cookie-Einstellungen"
+    },
+    "login": {
+        "title": "Willkommen zurück",
+        "kicker": "Deine Codes laufen weiter",
+        "noAccount": "Noch kein Konto?"
     }
 }

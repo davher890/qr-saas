@@ -57,7 +57,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
     }, [qrId])
 
     const backLink = (
-        <Link href="/dashboard" className="mb-4 inline-block text-sm text-gray-600 hover:text-gray-900">
+        <Link href="/dashboard" className="mono mb-6 inline-block text-xs uppercase underline-offset-4 hover:underline">
             ← {t('qrDetailPage.backToDashboard')}
         </Link>
     )
@@ -68,7 +68,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
         return (
             <div>
                 {backLink}
-                <p className="rounded-xl border border-gray-200 bg-white p-8 text-center text-gray-600">
+                <p className="border-2 border-dashed border-ink p-10 text-center text-ink-soft">
                     {t('qrDetailPage.qrNotFound')}
                 </p>
             </div>
@@ -78,9 +78,9 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
     return (
         <div>
             {backLink}
-            <h1 className="mb-4 text-2xl font-bold text-gray-900">{t('qrDetailPage.title')}</h1>
+            <h1 className="reveal display misreg mb-8 text-[clamp(2rem,7vw,3.25rem)] uppercase">{t('qrDetailPage.title')}</h1>
 
-            <div className="flex flex-col items-start gap-6 md:flex-row">
+            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
                 <QrDetail
                     key={qr.id}
                     id={qr.id}
@@ -93,6 +93,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
                     campaign={qr.campaign}
                     placement={qr.placement}
                     utm_enabled={qr.utm_enabled}
+                    className=""
                 />
 
                 <QrScanStats scans={scans} />

@@ -35,22 +35,22 @@ export default function ConsentBanner() {
             aria-describedby="consent-text"
             className="fixed inset-x-0 bottom-0 z-50 p-4 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-md"
         >
-            <div className="rounded-xl border border-gray-200 bg-white p-5 text-gray-800 shadow-lg">
-                <h2 id="consent-title" className="text-base font-semibold text-gray-900">{t("title")}</h2>
-                <p id="consent-text" className="mt-2 text-sm text-gray-600">{t("text")}</p>
+            <div className="sheet p-5">
+                <h2 id="consent-title" className="display text-xl uppercase">{t("title")}</h2>
+                <p id="consent-text" className="mt-2 text-sm leading-relaxed text-ink-soft">{t("text")}</p>
                 {/* Equal weight for both choices: rejecting must be as easy as accepting */}
-                <div className="mt-4 grid grid-cols-2 gap-2">
+                <div className="mt-5 grid grid-cols-2 gap-3">
                     <button
                         type="button"
                         onClick={() => choose("denied")}
-                        className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="btn btn-paper btn-sm"
                     >
                         {t("reject")}
                     </button>
                     <button
                         type="button"
                         onClick={() => choose("granted")}
-                        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="btn btn-paper btn-sm"
                     >
                         {t("accept")}
                     </button>
