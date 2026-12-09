@@ -80,7 +80,7 @@ export default function AdminQrStatsPage({
       <div className="flex flex-col md:flex-row items-start gap-6 mb-8">
         <div className="bg-white p-6 rounded-xl shadow w-full md:w-1/3 text-center">
           <QRCodeCanvas
-            value={process.env.NEXT_PUBLIC_APP_HOSTNAME + "/qr/" + qr.short_code}
+            value={process.env.APP_HOSTNAME + "/qr/" + qr.short_code}
             size={qr.size || 128}
             fgColor={qr.fg_color || "#000000"}
             bgColor={qr.bg_color || "#ffffff"}

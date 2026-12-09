@@ -1,10 +1,10 @@
 import Script from "next/script"
 
 // Only a well-formed container ID is ever written into the page
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim()
+const GTM_ID = process.env.GTM_ID?.trim()
 const VALID_ID = GTM_ID && /^GTM-[A-Z0-9]+$/.test(GTM_ID) ? GTM_ID : null
 
-/** Google Tag Manager loader. Renders nothing unless NEXT_PUBLIC_GTM_ID is set. */
+/** Google Tag Manager loader. Renders nothing unless GTM_ID is set. */
 export function GoogleTagManagerScript() {
     if (!VALID_ID) return null
     return (

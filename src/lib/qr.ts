@@ -1,5 +1,5 @@
 export function getShortUrl(shortCode: string) {
-    return `${process.env.NEXT_PUBLIC_APP_HOSTNAME}/qr/${shortCode}`
+    return `${process.env.APP_HOSTNAME}/qr/${shortCode}`
 }
 
 export function isValidUrl(value: string) {

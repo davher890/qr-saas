@@ -3,7 +3,7 @@ export const INDEXED_LOCALES = ["en", "es"] as const
 
 /** Public base URL of the site, without a trailing slash. */
 export function getSiteUrl() {
-    const fromEnv = process.env.NEXT_PUBLIC_APP_HOSTNAME?.trim().replace(/\/$/, "")
+    const fromEnv = process.env.APP_HOSTNAME?.trim().replace(/\/$/, "")
     if (fromEnv && /^https?:\/\//.test(fromEnv)) return fromEnv
     return "https://qrhubapp.com"
 }
