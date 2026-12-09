@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { DB_SCHEMA } from '@/lib/dbSchema'
 
 /**
  * Creates a Supabase client with the service role key.
@@ -16,5 +17,6 @@ export function createSupabaseAdmin() {
       autoRefreshToken: false,
       persistSession: false,
     },
+    db: { schema: DB_SCHEMA },
   })
 }
