@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server'
-import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js'
+import { createClient, type User } from '@supabase/supabase-js'
 import { createSupabaseAdmin } from '@/lib/supabaseAdmin'
 
 type AuthResult =
-  | { ok: true; user: User; admin: SupabaseClient; isAdmin: boolean }
+  | { ok: true; user: User; admin: ReturnType<typeof createSupabaseAdmin>; isAdmin: boolean }
   | { ok: false; response: NextResponse }
 
 /**

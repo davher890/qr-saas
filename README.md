@@ -47,6 +47,13 @@ written to be safe to run more than once.
 
 - `20261209_scan_analytics_utm.sql`: per-scan country, city, time zone, device, OS, browser and
   language, plus `campaign`, `placement` and `utm_enabled` on QR codes.
+- `20261210_qrcode_schema_rls.sql`: moves every table from `public` to the `qrcode` schema and
+  turns on row-level security, so each user reaches only their own QR codes and scans and the
+  public key reaches nothing. Add `qrcode` under Project Settings → Data API → Exposed schemas
+  first; then deploy, then run it (the app is down in between).
+
+The app reads the `qrcode` schema (`src/lib/dbSchema.ts`). The short-link route `/qr/[code]` uses
+the service key on the server, so `SUPABASE_SERVICE_ROLE_KEY` must be set as a runtime secret.
 
 ## Deploy on Cloudflare Workers
 
