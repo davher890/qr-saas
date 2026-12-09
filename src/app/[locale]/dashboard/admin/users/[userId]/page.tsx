@@ -92,6 +92,7 @@ export default function AdminUserQrCodesPage({
       <QrGrid
         qrCodes={qrCodes}
         getDetailHref={(qrId) => `/dashboard/admin/users/${userId}/qr/${qrId}`}
+        showDestinationLink
       />
     </div>
   )

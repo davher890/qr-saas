@@ -5,6 +5,7 @@ import { Link } from "@/i18n/routing"
 import { useTranslations } from 'next-intl'
 import { supabase } from "@/lib/supabaseClient"
 import { isValidUrl } from "@/lib/qr"
+import { QR_WITH_LAST_SCAN, withLastScan } from "@/lib/qrQuery"
 import { QRCodeData } from "@/app/interfaces/interfaces"
 import QrGrid from "@/components/QrGrid"
 import StatusMessage, { Status } from "@/components/StatusMessage"
@@ -40,12 +41,14 @@ export default function DashboardPage() {
         }
         const { data, error } = await supabase
             .from("qr_codes")
-            .select("*")
+            .select(QR_WITH_LAST_SCAN)
             .eq("user_id", user.id)
             .order("created_at", { ascending: false })
+            .order("scanned_at", { referencedTable: "qr_scans", ascending: false })
+            .limit(1, { referencedTable: "qr_scans" })
 
         if (error) setStatus({ type: "error", message: `${t('dashboard.loadError')} ${error.message}` })
-        else setQrCodes(data || [])
+        else setQrCodes(withLastScan(data))
         setLoading(false)
     }, [t])
 

@@ -111,7 +111,10 @@
         "download": "Télécharger",
         "copyLink": "Copier le lien",
         "copied": "Copié !",
-        "viewDetails": "Voir les détails de {url}"
+        "viewDetails": "Voir les détails de {url}",
+        "lastScan": "Dernier scan",
+        "neverScanned": "Pas encore scanné",
+        "openInNewTab": "Ouvrir {url} dans un nouvel onglet"
     },
     "qrDetailPage": {
         "title": "Détails du code QR",

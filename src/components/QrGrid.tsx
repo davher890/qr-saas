@@ -2,7 +2,7 @@ import { QRCodeData } from "@/app/interfaces/interfaces"
 import QrCard from "./QrCard"
 import { useTranslations } from 'next-intl'
 
-export default function QrGrid({ qrCodes, getDetailHref }: { qrCodes: QRCodeData[], getDetailHref?: (id: string) => string }) {
+export default function QrGrid({ qrCodes, getDetailHref, showDestinationLink }: { qrCodes: QRCodeData[], getDetailHref?: (id: string) => string, showDestinationLink?: boolean }) {
     const t = useTranslations()
     if (qrCodes.length === 0) {
         return (
@@ -24,6 +24,8 @@ export default function QrGrid({ qrCodes, getDetailHref }: { qrCodes: QRCodeData
                     bgColor={qr.bg_color || "#ffffff"}
                     size={qr.size || 128}
                     detailHref={getDetailHref?.(qr.id)}
+                    lastScannedAt={qr.last_scanned_at}
+                    showDestinationLink={showDestinationLink}
                 />
             ))}
         </div>

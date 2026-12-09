@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/adminAuth'
+import { QR_WITH_LAST_SCAN, withLastScan } from '@/lib/qrQuery'
 
 export async function GET(
   req: Request,
@@ -26,13 +27,15 @@ export async function GET(
 
   const { data: qrCodes, error: qrError } = await admin
     .from('qr_codes')
-    .select('*')
+    .select(QR_WITH_LAST_SCAN)
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
+    .order('scanned_at', { referencedTable: 'qr_scans', ascending: false })
+    .limit(1, { referencedTable: 'qr_scans' })
 
   if (qrError) {
     return NextResponse.json({ error: qrError.message }, { status: 500 })
   }
 
-  return NextResponse.json({ user: targetUser, qrCodes: qrCodes ?? [] })
+  return NextResponse.json({ user: targetUser, qrCodes: withLastScan(qrCodes) })
 }

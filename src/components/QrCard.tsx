@@ -15,9 +15,13 @@ interface QrCardProps {
   bgColor: string
   size: number
   detailHref?: string
+  /** ISO time of the latest scan; null = never scanned; undefined = not loaded */
+  lastScannedAt?: string | null
+  /** Show the destination URL as a link that opens in a new tab */
+  showDestinationLink?: boolean
 }
 
-export default function QrCard({ id, original_url, short_code, created_at, fgColor, bgColor, detailHref }: QrCardProps) {
+export default function QrCard({ id, original_url, short_code, created_at, fgColor, bgColor, detailHref, lastScannedAt, showDestinationLink }: QrCardProps) {
   const t = useTranslations()
   const format = useFormatter()
   const qrRef = useRef<HTMLCanvasElement>(null)
@@ -50,15 +54,36 @@ export default function QrCard({ id, original_url, short_code, created_at, fgCol
           className="rounded"
         />
         <div className="w-full min-w-0 text-center">
-          <p className="truncate font-semibold text-gray-900" title={original_url}>
-            {displayUrl(original_url)}
-          </p>
+          {!showDestinationLink && (
+            <p className="truncate font-semibold text-gray-900" title={original_url}>
+              {displayUrl(original_url)}
+            </p>
+          )}
           <p className="mt-1 truncate font-mono text-xs text-gray-500">/qr/{short_code}</p>
           <p className="mt-1 text-xs text-gray-400">
             {t('qrCard.created')}: {format.dateTime(new Date(created_at), { dateStyle: "medium" })}
           </p>
+          {lastScannedAt !== undefined && (
+            <p className="mt-1 text-xs text-gray-500">
+              {lastScannedAt
+                ? <>{t('qrCard.lastScan')}: <time dateTime={lastScannedAt} title={format.dateTime(new Date(lastScannedAt), { dateStyle: "medium", timeStyle: "short" })}>{format.relativeTime(new Date(lastScannedAt), new Date())}</time></>
+                : t('qrCard.neverScanned')}
+            </p>
+          )}
         </div>
       </Link>
+      {showDestinationLink && (
+        <a
+          href={original_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={original_url}
+          aria-label={t('qrCard.openInNewTab', { url: original_url })}
+          className="mx-4 mb-3 -mt-1 truncate text-center text-sm font-semibold text-blue-600 hover:underline"
+        >
+          {displayUrl(original_url)} ↗
+        </a>
+      )}
       <div className="flex border-t border-gray-100 text-sm">
         <button
           type="button"

@@ -1,5 +1,11 @@
 import type { ReactNode } from "react"
+import type { Metadata } from "next"
 import DashboardHeader from "@/components/DashboardHeader"
+
+// Signed-in area: keep it out of search results
+export const metadata: Metadata = {
+    robots: { index: false, follow: false },
+}
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
     return (
