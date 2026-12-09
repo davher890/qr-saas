@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation"
 import { useTranslations } from 'next-intl'
 import { supabase } from "@/lib/supabaseClient"
 import LanguageSwitcher from "@/components/LanguageSwitcher"
+import { Link } from "@/i18n/routing"
+import { getSiteUrl } from "@/lib/site"
 
 export default function LandingPage() {
     const [email, setEmail] = useState("")
@@ -21,14 +23,42 @@ export default function LandingPage() {
         }
     }
 
+    const faq = t.raw('landing.faq.questions') as { question: string; answer: string }[]
+    const structuredData = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: t('common.appName'),
+            url: getSiteUrl(),
+            description: t('landing.description'),
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faq.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: { "@type": "Answer", text: item.answer },
+            })),
+        },
+    ]
+
     return (
         <>
+            <script
+                type="application/ld+json"
+                // Escape "<" so translated text can't close the script tag
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+            />
             <div className="min-h-screen bg-gray-50 text-gray-800 flex flex-col">
                 {/* Top Bar */}
                 <nav className="bg-white shadow px-6 py-4 flex justify-between items-center">
-                    <h1 className="text-xl font-bold cursor-pointer" onClick={() => router.push("/")}>
+                    <Link href="/" className="text-xl font-bold">
                         {t('common.appName')}
-                    </h1>
+                    </Link>
                     <div className="flex items-center gap-3">
                         <LanguageSwitcher />
                         <label htmlFor="email" className="sr-only">{t('common.email')}</label>
@@ -76,9 +106,9 @@ export default function LandingPage() {
 
                 {/* Hero Section */}
                 <header className="text-center py-20 px-6 bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
-                    <h2 className="text-4xl md:text-6xl font-bold mb-4">
+                    <h1 className="text-4xl md:text-6xl font-bold mb-4">
                         {t('landing.hero.title')}
-                    </h2>
+                    </h1>
                     <p className="text-lg md:text-2xl mb-6">
                         {t('landing.hero.subtitle')}
                     </p>

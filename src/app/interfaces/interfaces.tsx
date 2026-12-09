@@ -6,4 +6,6 @@ export interface QRCodeData {
     fg_color: string
     bg_color: string
     size: number
+    /** Most recent scan time; undefined when not loaded */
+    last_scanned_at?: string | null
 }

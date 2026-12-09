@@ -50,6 +50,7 @@ The app runs on Cloudflare Workers through the [OpenNext Cloudflare adapter](htt
 | `NEXT_PUBLIC_SUPABASE_URL` | Build time (inlined into the bundle) | Build environment: `.env.local` locally, or Workers Builds → *Build variables and secrets* |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Build time | Same as above |
 | `NEXT_PUBLIC_APP_HOSTNAME` | Build time; the base URL encoded in QR codes, e.g. `https://qr.example.com` | Same as above |
+| `NEXT_PUBLIC_GTM_ID` | Build time, optional; Google Tag Manager container (`GTM-XXXXXXX`). Empty disables GTM | Same as above |
 | `SUPABASE_SERVICE_ROLE_KEY` | Runtime (admin API routes) | `npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY` |
 
 `.env` is committed with empty values as a template; put real values in `.env.local` (git-ignored) and never commit them, since this repository is public. For local Workers runs, also copy `.dev.vars.example` to `.dev.vars`.
