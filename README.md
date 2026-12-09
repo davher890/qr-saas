@@ -47,12 +47,12 @@ The app runs on Cloudflare Workers through the [OpenNext Cloudflare adapter](htt
 
 | Variable | When it's needed | Where to set it |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Build time (inlined into the bundle) | Build environment: `.env` locally, or Workers Builds → *Build variables and secrets* |
+| `NEXT_PUBLIC_SUPABASE_URL` | Build time (inlined into the bundle) | Build environment: `.env.local` locally, or Workers Builds → *Build variables and secrets* |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Build time | Same as above |
 | `NEXT_PUBLIC_APP_HOSTNAME` | Build time; the base URL encoded in QR codes, e.g. `https://qr.example.com` | Same as above |
 | `SUPABASE_SERVICE_ROLE_KEY` | Runtime (admin API routes) | `npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY` |
 
-For local Workers runs, copy `.dev.vars.example` to `.dev.vars`.
+`.env` is committed with empty values as a template; put real values in `.env.local` (git-ignored) and never commit them, since this repository is public. For local Workers runs, also copy `.dev.vars.example` to `.dev.vars`.
 
 ### Commands
 
