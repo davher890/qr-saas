@@ -1,5 +1,31 @@
 # CLAUDE.md
 
+## House style (fixed)
+
+QR Code Hub has a settled look: a risograph print-shop proof sheet. Warm paper, black ink, fluorescent pink and riso blue, misregistered layers, halftone dots and crop marks. Keep it on every page, new or changed. The aesthetics guidance below applies *within* this style (layout, motion, texture, composition). It does not reopen the palette or the fonts.
+
+**Colours:** use only the CSS variables in `src/app/globals.css`, or their Tailwind utilities (`bg-paper`, `text-ink`, `border-pink`…). Don't add new hex values or Tailwind's default colours (`gray-*`, `indigo-*`…).
+
+| Variable | Value | Use |
+|---|---|---|
+| `--paper` | `#f3eee4` | page background |
+| `--paper-deep` | `#e9e1d2` | sunken panels, hover fills |
+| `--ink` | `#171512` | text, rules, primary buttons |
+| `--ink-soft` | `#4a463f` | secondary text |
+| `--pink` | `#ff3fa4` | main accent, misregistration shadow, chart fill |
+| `--blue` | `#0b6bd3` | second accent, links, chart bars |
+| `--yellow` | `#ffdf3d` | highlights, active nav, tags |
+| `--red` | `#c8102e` | errors and destructive actions only |
+| `--green` | `#127a3a` | success states only |
+
+For tints, use `color-mix()` on these variables, not new colours.
+
+**Fonts:** only the two in `src/lib/fonts.ts`:
+- **Archivo** (`font-sans`, `--font-archivo`), with its width axis (`font-stretch`): display type and headlines, often expanded and uppercase via `.display`.
+- **Martian Mono** (`font-mono`, `--font-martian`): labels, data, buttons, small print, via `.mono` and `.label`.
+
+**Components:** reuse the shared classes in the `@layer components` block of `globals.css` before writing one-off styles: `.sheet`, `.proof`, `.crop`, `.btn` (`.btn-ink`, `.btn-paper`, `.btn-danger`, `.btn-sm`), `.field`, `.label`, `.tag`, `.display`, `.mono`, `.misreg`, `.misreg-blue`, `.halftone-pink`, `.halftone-ink`, `.fade-radial`, `.reveal`, `.loading-bar`, `.skeleton`. Add new shared classes to that layer, so Tailwind utilities can still override them. Wrappers that use negative z-index layers need `isolate`.
+
 ## Frontend aesthetics
 
 <frontend_aesthetics>
